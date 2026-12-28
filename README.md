@@ -22,6 +22,10 @@ Keep redirected output outside the input. For a permanent command, install with
 
 Exit codes are 0 for a successful check, 1 for failures or inconclusive requested rounds, and 2 for CLI usage errors. Add --strict to fail on warnings, including runtime warnings from the opponent.
 
+## First community tutorial
+
+[Why does Tavi disappear during a throw?](docs/tutorials/tavi.md) follows a real IKEMEN GO failure from the first missing sprite through the repair, ten-match benchmark and optional signed release. Learn how to check the exact files you received and what the certificate covers.
+
 ## Scope
 
 Each immediate subfolder is one candidate. Use a matching folder/folder.def or one unambiguous DEF with a Files section. Keep unrelated folders out of the roster. No archive extraction. Symlinks, special files and parent directory references are refused. Snapshot folders before scanning and do not modify them mid-scan.

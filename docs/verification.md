@@ -9,6 +9,8 @@ Install the optional dependency from a checkout in a virtual environment and use
 
 Verification checks the supplied issuer key, the detached signature and the exact inventory. An added, changed or removed file fails verification. A valid signature binds the file inventory to the pinned key. It does not independently prove the tests were run, confirm the creator's identity, or establish safety or balance.
 
+For a worked example, see [Tavi Rook's certification and verification steps](tutorials/tavi.md#6-certify-the-tested-release). The project issues the certificate after reviewing the evidence. A standalone scan never requires an issuer or a signature.
+
 ## Issuer format
 
 - Place an Ed25519 public key in issuer.pem. The trusted pin is SHA-256 of its DER SubjectPublicKeyInfo encoding, as hexadecimal.
