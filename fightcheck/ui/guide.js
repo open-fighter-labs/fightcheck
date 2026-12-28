@@ -3,19 +3,28 @@
   const guide = $('#handbook');
   const inspector = $('#inspector');
   const views = [...guide.querySelectorAll('[data-page]')];
-  const links = [...guide.querySelectorAll('nav a')];
+  const links = [...guide.querySelectorAll('.title nav a')];
   const title = document.title;
   let inspectorScroll = 0;
   function navigate() {
-    const page = views.find((view) => location.hash === '#' + view.dataset.page);
+    const tutorial = ['#tavi', '#genpaku', '#tutorials'].includes(location.hash);
+    const route = tutorial ? '#tutorials' : location.hash;
+    const page = views.find((view) => route === '#' + view.dataset.page);
+    guide.querySelector('h1').textContent = tutorial ? 'Community tutorials' : 'How to use FightCheck';
+    $('#tutorialLink').hidden = Boolean(page);
+    showLesson(tutorial ? location.hash : null);
     const leaving = !guide.hidden && !page;
     if (page && !inspector.hidden) inspectorScroll = window.scrollY;
     inspector.hidden = $('#helpLink').hidden = Boolean(page);
     guide.hidden = $('#returnLink').hidden = !page;
-    document.title = page ? page.getAttribute('aria-label') + ' · FightCheck' : title;
+    document.title = tutorial
+      ? (location.hash === '#genpaku' ? 'Genpaku' : 'Tavi') + ' · FightCheck tutorials'
+      : page
+        ? page.getAttribute('aria-label') + ' · FightCheck'
+        : title;
     for (const view of views) view.hidden = view !== page;
     for (const link of links) {
-      if (link.hash === location.hash) link.setAttribute('aria-current', 'page');
+      if (link.hash === route) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
     $('#copyStatus').textContent = '';

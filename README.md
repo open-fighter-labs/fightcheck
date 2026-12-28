@@ -50,7 +50,12 @@ Keep redirected output outside the input. For a permanent command, install with
 
 Exit codes are 0 for a successful check, 1 for failures or inconclusive requested rounds, and 2 for CLI usage errors. Add --strict to fail on warnings, including runtime warnings from the opponent.
 
-## First community tutorial
+## Community tutorials
+
+Open **Community tutorials** in the scanner, or append `#tavi` or `#genpaku` to the scanner URL. You can save both comparisons as JSON. No fighter packages are included in the blank scanner.
+
+- [Tavi Rook · The invisible throw](docs/tutorials/tavi.md) shows the recorded IKEMEN GO lift before and after adding the missing reaction sprites.
+- [Ogata Genpaku · One sprite, three gaps](docs/tutorials/genpaku.md) compares a local AIR workaround with the original scan. Load the matching archive to see the effect sprites. The workaround still needs a gameplay test.
 
 [![Kung Fu Man throws Tavi in IKEMEN GO. She disappears in the original and stays visible after the repair.](docs/tutorials/tavi-throw.jpg)](docs/tutorials/tavi.md)
 

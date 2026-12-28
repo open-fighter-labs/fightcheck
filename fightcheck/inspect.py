@@ -121,6 +121,9 @@ def render(data=None):
     payload = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
     template = text("index.html").replace("@styles@", css).replace("@decoder@", text("sprites.js"))
     template = template.replace("@guide@", text("guide.html")).replace("@navigation@", text("guide.js"))
+    template = template.replace("@tutorials@", text("tutorials.html"))
+    template = template.replace("@throwImage@", _encode(ui.joinpath("tavi-throw.jpg").read_bytes()))
+    template = template.replace("@evidence@", text("tutorials.json")).replace("@lessons@", text("tutorials.js"))
     template = template.replace("@app@", text("app.js")).replace("@version@", __version__)
     template = template.replace("@licenses@", "\n".join(licenses).replace("--", "—"))
     rules = dict(format="fightcheck-inspector/1", version=__version__, mandatory=MANDATORY,

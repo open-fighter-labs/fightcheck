@@ -39,6 +39,10 @@ Without an output name, visual review creates a temporary HTML file, prints its 
 4. Use **Throws** to review the eleven poses requested by Kung Fu Man. A present key can still show the wrong pose. Look for misplaced axes, blank images and stray pixels.
 5. Edit a copy in your preferred art or fighter editor. Run the comparison command above. Two individual fighters pair directly. Rosters pair by exact folder name. Select the same sprite key to see both versions, then confirm the change in your engine.
 
+## Community tutorials
+
+Choose **Community tutorials** in the header. [Tavi](tutorials/tavi.md) shows an opponent requesting missing poses even though the fighter’s own animations are complete. [Genpaku](tutorials/genpaku.md) shows three actions requesting one absent sprite. To follow along with the latter, scan the matching folder, open the lesson, choose an effect and press **Inspect line**. The scanner displays the exact frame from your loaded build. It never applies the example edit.
+
 ## Trace a missing frame
 
 Suppose three AIR lines request the same absent sprite `1300,9`. **Missing keys** counts one sprite, while **AIR gaps** lists three places to check. Select a line, then step backward and forward to inspect the surrounding poses. Compare the intended sequence with the SFF keys before deciding whether to restore a drawing or correct an AIR reference. An intentional blank using group -1 is skipped. The inspector shows source sprites and their axes. The engine applies frame offsets, effects, timing and gameplay logic.

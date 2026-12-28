@@ -1,0 +1,110 @@
+<div data-page="tutorials" aria-label="Community tutorials" hidden>
+  <nav class="lessons" aria-label="Select tutorial">
+    <a href="#tavi"><small>01 · Tavi Rook</small>The invisible throw</a>
+    <a href="#genpaku"><small>02 · Ogata Genpaku</small>One sprite, three gaps</a>
+  </nav>
+
+  <section id="throwLesson" aria-label="Tavi Rook" hidden>
+    <article>
+      <div class="proofLabel">IKEMEN GO · Recorded throw</div>
+      <h2>Where did Tavi go?</h2>
+      <p>
+        Kung Fu Man lifts his arms. Tavi disappears and loses 78 HP. On the right, the repaired fighter stays
+        visible at the same point in the throw.
+      </p>
+      <figure>
+        <img
+          src="data:image/jpeg;base64,@throwImage@"
+          alt="Before, Kung Fu Man lifts empty air. After, Tavi is visible upside down above his shoulder."
+          width="1280"
+          height="720"
+        />
+        <figcaption>Training Room · Kung Fu Man vs. Tavi Rook · Action 820</figcaption>
+      </figure>
+      <h3>Why her own animations looked fine</h3>
+      <p>
+        All 474 sprite keys in Tavi’s animation file were present. During a throw, Kung Fu Man’s
+        <code>ChangeAnim2</code> tells the engine which poses to request from Tavi’s sprite archive. She was
+        missing all 11.
+      </p>
+      <h3>How we fixed it</h3>
+      <p>
+        We rendered 23 reaction poses in OpenBone and added 63 entries to a copy of Tavi’s SFF. A drawing can
+        serve several keys with different anchors. For the same hit pose, <code>5010,10</code> anchors at the
+        feet and <code>5012,10</code> at the head.
+      </p>
+      <a href="#genpaku">Next · Trace Genpaku’s missing sprite →</a>
+    </article>
+    <aside>
+      <h2>Before and after</h2>
+      <table id="throwResults" aria-label="Tavi scan and recorded throw comparison"></table>
+      <p>
+        The last three rows come from the recorded game test. The rescan also reflects two separate
+        portability fixes to the CMD and CNS files.
+      </p>
+      <hr />
+      <h3>Try the same check</h3>
+      <ol>
+        <li>Scan a fighter and open <b>Throws</b>. Check the 11 keys even when <b>AIR gaps</b> is empty.</li>
+        <li>
+          Use <b>Axes</b> to check the placement of each reaction. Add any missing poses in a copy and rescan.
+        </li>
+        <li>
+          In a trusted IKEMEN GO setup, stand close as Kung Fu Man. Hold forward and press the in-game
+          <b>Y</b> button. Watch the lift, release and landing.
+        </li>
+      </ol>
+      <a href="#inspect">Open inspector →</a>
+    </aside>
+  </section>
+
+  <section id="effectLesson" aria-label="Ogata Genpaku" hidden>
+    <article>
+      <div class="proofLabel">SFF v1 · Static scan of a test copy</div>
+      <h2>Three effects ask for one missing sprite</h2>
+      <p>
+        Each effect ends with <code>1300,9</code>. Genpaku’s sprite archive stops at <code>1300,8</code> in
+        this group. Choose an action to see its last three frames.
+      </p>
+      <div class="actionPick" role="group" aria-label="Genpaku effects"></div>
+      <div id="sourceLine" aria-live="polite"></div>
+      <div class="frameRows"></div>
+      <p id="spriteNote"></p>
+      <button id="jumpLine" hidden></button>
+      <h3>What changed in the copy</h3>
+      <p>
+        On lines 2609, 2622 and 2672 of <code>genpaku.air</code>, we changed only the final sprite number from
+        9 to 8. The previous drawing now holds for two more ticks. The SFF, offsets, collision boxes and total
+        duration of each action stayed the same.
+      </p>
+      <p>
+        <strong>This is a workaround.</strong> The intended final drawing is unknown. If the creator supplies
+        the missing sprite, restoring it would preserve the original sequence.
+      </p>
+      <small class="credit">Ogata Genpaku by KGenjuro · donswelt/Genpaku-Mugen · f3b91fb</small>
+    </article>
+    <aside>
+      <h2>Before and after</h2>
+      <table id="effectResults" aria-label="Genpaku static scan comparison"></table>
+      <p>
+        The three references now resolve. Each action still lasts 16 ticks. The visual result needs an in-game
+        test.
+      </p>
+      <hr />
+      <h3>Try the same check</h3>
+      <ol>
+        <li>Open <b>AIR gaps</b> and look for repeated keys. Select a line and step back one frame.</li>
+        <li>
+          Compare nearby frames before choosing a replacement. Check whether an intentional blank or a missing
+          drawing explains the gap.
+        </li>
+        <li>Edit a copy, rescan it, then test every affected move in the engine.</li>
+      </ol>
+      <a href="#inspect">Open inspector →</a>
+    </aside>
+  </section>
+  <div class="lessonFoot">
+    <button id="saveEvidence">Save both comparisons · JSON ↓</button>
+    <a href="#cli">Compare your own builds from the command line →</a>
+  </div>
+</div>

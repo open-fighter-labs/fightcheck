@@ -1,0 +1,71 @@
+{
+  "tavi": {
+    "before": {
+      "build": "241db2f0ff48b778c5899e5c939e05bba61b485e7200f22376f423c444c89a82",
+      "status": "warn",
+      "entries": 531,
+      "reactions": 0,
+      "throw": 0,
+      "airGaps": 0,
+      "action820Warnings": 11,
+      "returnTick": 464,
+      "hp": 922
+    },
+    "after": {
+      "build": "8f0e88036e5ea37ce5a2b7cdf6195c783ab9d77b8747a0c768aa192ef2a8b912",
+      "status": "pass",
+      "entries": 594,
+      "reactions": 63,
+      "throw": 11,
+      "airGaps": 0,
+      "action820Warnings": 0,
+      "returnTick": 464,
+      "hp": 922
+    },
+    "provenance": "Static rescans of the original and repaired Tavi Rook builds. Action 820 warnings, HP and standing tick come from the recorded Linux IKEMEN GO Training Room test with Kung Fu Man.",
+    "guide": "https://github.com/open-fighter-labs/fightcheck/blob/main/docs/tutorials/tavi.md"
+  },
+  "genpaku": {
+    "before": {
+      "build": "90a2cf4af9973b0a4c84a8331ac197a0997572b95808dbbaf01557a79130d9b4",
+      "status": "fail",
+      "air": "5ca78484c400abd9aec818631653b3a191cd031d3f8f86d6276ee5aac8f0a855",
+      "sff": "67aec65dd05c17fdd888f418a5beab3694544eb1cb2d0a86daf5c8f54ca8fec5",
+      "missingKeys": [
+        "1300,9"
+      ],
+      "affected": [
+        {
+          "sprite": "1300,9",
+          "action": 11230,
+          "line": 2609
+        },
+        {
+          "sprite": "1300,9",
+          "action": 11240,
+          "line": 2622
+        },
+        {
+          "sprite": "1300,9",
+          "action": 11340,
+          "line": 2672
+        }
+      ],
+      "entries": 316,
+      "ticksPerAction": 16
+    },
+    "after": {
+      "build": "8000b57c3fa6cbd45900647e1e59175b4faf78897eee5a963e8ea01ac9aa1648",
+      "status": "pass",
+      "air": "68c92c5413bee12287bc3829312ecfc628f0172e4375742627312ae2ca491358",
+      "sff": "67aec65dd05c17fdd888f418a5beab3694544eb1cb2d0a86daf5c8f54ca8fec5",
+      "missingKeys": [],
+      "affected": [],
+      "entries": 316,
+      "ticksPerAction": 16
+    },
+    "credit": "Ogata Genpaku by KGenjuro",
+    "source": "https://github.com/donswelt/Genpaku-Mugen/tree/f3b91fb92323a79749847d8d1f3fb26897c68b6c",
+    "workaround": "Local test copy only. Changed the final 1300,9 to 1300,8 on the three listed AIR lines. No matching sprite art was added. Static checks only. Visual intent and gameplay unverified."
+  }
+}
