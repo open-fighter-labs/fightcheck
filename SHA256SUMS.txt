@@ -1,0 +1,3 @@
+134ceeb22e6004fc01d0c8af0fafebd7e47e30ed3af1cb4ea54300fde1ca7ec7  Tavi-Certification-Tutorial.mp4
+4189cd09b33d7d7c3b616c6c929d9e23d35dc0cb37ccd2323ed39619a8187619  Tavi-FightCheck-Guide.html
+05407b4822007353d37523aa2b34acd67470d78051747acc19ef96d9615c01e3  fightcheck-0.1.0-py3-none-any.whl

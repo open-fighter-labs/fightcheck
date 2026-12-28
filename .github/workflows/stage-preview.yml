@@ -1,0 +1,27 @@
+name: Attach verified FightCheck preview downloads
+on:
+  push:
+    branches: ['release-assets/v0.1.0']
+permissions:
+  contents: write
+jobs:
+  attach:
+    if: github.repository == 'open-fighter-labs/fightcheck'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Attach the four checked files to the existing draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: open-fighter-labs/fightcheck
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GH_REPO/releases/501483585 --jq '[.draft,.prerelease,.tag_name] | @csv')" = 'true,true,"v0.1.0"'
+          test "$(gh api repos/$GH_REPO/commits/v0.1.0 --jq .sha)" = '844ee25274c5ae715de6e4dd2f11a64b82a944e7'
+          files=(SHA256SUMS.txt Tavi-Certification-Tutorial.mp4 Tavi-FightCheck-Guide.html fightcheck-0.1.0-py3-none-any.whl)
+          for file in "${files[@]}"; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/$file?ref=$GITHUB_SHA" > "$file"
+          done
+          echo 'f762ff17753f8b62092673133346a5188438529cc47295112fd4cb98706ec84c  SHA256SUMS.txt' | sha256sum -c -
+          sha256sum -c SHA256SUMS.txt
+          gh release upload v0.1.0 "${files[@]}"
