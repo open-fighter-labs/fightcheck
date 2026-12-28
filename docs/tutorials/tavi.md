@@ -6,7 +6,7 @@ Tavi's own 96 animations referenced 474 distinct sprites. Every one was present.
 
 ![Left, Kung Fu Man lifts empty air. Right, Tavi stays visible throughout the throw.](tavi-throw.jpg)
 
-[Download the 53-second video](https://github.com/decision-crafters/fightcheck/releases/download/v0.1.0/Tavi-Certification-Tutorial.mp4) · [Download the offline guide](https://github.com/decision-crafters/fightcheck/releases/download/v0.1.0/Tavi-FightCheck-Guide.html)
+[Download the 53-second video](https://github.com/open-fighter-labs/fightcheck/releases/download/v0.1.0/Tavi-Certification-Tutorial.mp4) · [Download the offline guide](https://github.com/open-fighter-labs/fightcheck/releases/download/v0.1.0/Tavi-FightCheck-Guide.html)
 
 The offline guide includes chapter controls and an optional local verifier. Download it and open the HTML file in a recent browser. No account is required.
 
@@ -22,7 +22,7 @@ The filename identifies the animation requesting the sprite. Kung Fu Man's state
 
 ## 2. Scan a copy of the fighter
 
-From an extracted [FightCheck source ZIP](https://github.com/decision-crafters/fightcheck/archive/refs/tags/v0.1.0.zip) with Python 3.10 or newer, point the scanner at the extracted character folder. Replace the paths with your own. Use py in place of python3 on Windows.
+From an extracted [FightCheck source ZIP](https://github.com/open-fighter-labs/fightcheck/archive/refs/tags/v0.1.0.zip) with Python 3.10 or newer, point the scanner at the extracted character folder. Replace the paths with your own. Use py in place of python3 on Windows.
 
     python3 -m fightcheck scan ./before/od_tavi
     python3 -m fightcheck scan ./before/od_tavi --json > before.json
@@ -85,7 +85,7 @@ Here is how we made that decision.
 
 1. **Freeze the fighter folder.** Run the strict scan, keep its JSON output outside the fighter directory, and compare all six file hashes with the benchmark manifest. Reject a mismatch and retest the changed build.
 2. **Review the evidence.** Check the throw footage against the trace. Recalculate the single-round results from the logs. We saw guard, recovery, a 14-hit combo, the Carry Through counter, Return Line and two powered attacks that connected. We recorded the tiebreak and the remaining KFM state 1027 warning. A separate final smoke test ended in a KFM win by KO. None of those wins or losses was a pass threshold.
-3. **Create the certificate.** In the [FightCheck verification format](https://github.com/decision-crafters/fightcheck/blob/e87baf9c7f4998152ce82ba0cde558fc64f6b0e8/docs/verification.md), set the format field to **fightcheck/1**. Copy the scan's files map to **fighterFiles**, retain **buildSha256** and hash every evidence file by its relative path. Include the issuer, scope, tested engine, date, limitations and results.
+3. **Create the certificate.** In the [FightCheck verification format](https://github.com/open-fighter-labs/fightcheck/blob/e87baf9c7f4998152ce82ba0cde558fc64f6b0e8/docs/verification.md), set the format field to **fightcheck/1**. Copy the scan's files map to **fighterFiles**, retain **buildSha256** and hash every evidence file by its relative path. Include the issuer, scope, tested engine, date, limitations and results.
 4. **Sign and package.** The issuer signs the exact bytes of certificate.json with an Ed25519 private key. Ship certificate.sig, issuer.pem, certificate.json, od_tavi/ and evidence/ together. Leave the private key out. Share the full public key fingerprint separately. This release used a one-time key. A later key requires a new trusted fingerprint.
 
 FightCheck performs the scan and verifies the signed package. Signing is a separate issuer action. For creators who already have a protected Ed25519 key and a reviewed certificate, these OpenSSL 3 commands show the signing step. Run them only for your own new release in a separate staging directory.

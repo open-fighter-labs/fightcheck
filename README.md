@@ -2,11 +2,11 @@
 
 Find which MUGEN or IKEMEN GO fighters need attention before adding them to a roster. Check a single extracted folder or a whole roster locally. The scanner reads files without changing them or sending them anywhere. No account, certificate, engine or Character Engine installation is needed.
 
-**[v0.1.0 Community Preview](https://github.com/decision-crafters/fightcheck/releases/tag/v0.1.0)** · [Tavi tutorial](docs/tutorials/tavi.md) · [Report a compatibility issue](https://github.com/decision-crafters/fightcheck/issues/new?template=compatibility.md)
+**[v0.1.0 Community Preview](https://github.com/open-fighter-labs/fightcheck/releases/tag/v0.1.0)** · [Tavi tutorial](docs/tutorials/tavi.md) · [Report a compatibility issue](https://github.com/open-fighter-labs/fightcheck/issues/new?template=compatibility.md)
 
 ## Try it
 
-Download and extract the [source ZIP](https://github.com/decision-crafters/fightcheck/archive/refs/tags/v0.1.0.zip). Open a terminal in the extracted folder and use Python 3.10 or newer. Replace the example paths with your own. On Windows, replace `python3` with `py`.
+Download and extract the [source ZIP](https://github.com/open-fighter-labs/fightcheck/archive/refs/tags/v0.1.0.zip). Open a terminal in the extracted folder and use Python 3.10 or newer. Replace the example paths with your own. On Windows, replace `python3` with `py`.
 
     python3 -m fightcheck scan /path/to/chars
     python3 -m fightcheck scan /path/to/chars/kfm
