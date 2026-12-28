@@ -111,7 +111,7 @@ def render(data=None):
     def text(name):
         return ui.joinpath(name).read_text(encoding="utf8")
 
-    css = text("style.css")
+    css = text("style.css") + "\n" + text("guide.css")
     licenses = [text("FightCheck-MIT.txt")]
     for font in ["anton", "manrope"]:
         css = css.replace("@" + font + "@", _encode(ui.joinpath(font + ".woff2").read_bytes()))
@@ -120,6 +120,7 @@ def render(data=None):
     # element is inert and cannot be closed by a name containing </script>.
     payload = json.dumps(data, ensure_ascii=True, separators=(",", ":")).replace("<", r"\u003c")
     template = text("index.html").replace("@styles@", css).replace("@decoder@", text("sprites.js"))
+    template = template.replace("@guide@", text("guide.html")).replace("@navigation@", text("guide.js"))
     template = template.replace("@app@", text("app.js")).replace("@version@", __version__)
     template = template.replace("@licenses@", "\n".join(licenses).replace("--", "—"))
     rules = dict(format="fightcheck-inspector/1", version=__version__, mandatory=MANDATORY,

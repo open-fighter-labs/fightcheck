@@ -5,11 +5,13 @@ import contextlib
 import io
 import json
 import re
+import shlex
 import shutil
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from fightcheck.__main__ import main
 from fightcheck.inspect import inspect, render
@@ -19,6 +21,39 @@ from test_inspector import legacy
 
 
 class BrowserPage(unittest.TestCase):
+    def test_guide_examples(self):
+        html = render()
+        for section in ("guide", "cli", "ai"):
+            self.assertIn(f'data-page="{section}"', html)
+            self.assertIn(f'href="#{section}"', html)
+        commands = re.findall(r"<code>python3 -m fightcheck ([^<]+)</code>", html)
+        self.assertEqual(len(commands), 6)
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            root = Path(tmp)
+            for name in ("chars/kfm", "original", "revised"):
+                fighter = root / name
+                fighter.mkdir(parents=True)
+                (fighter / "demo.def").write_text(DEF)
+                for ext in ("cmd", "cns"):
+                    (fighter / ("demo." + ext)).write_text("; demo")
+                (fighter / "demo.air").write_text("[Begin Action 0]\n0,0,0,0,1\n")
+                (fighter / "demo.sff").write_bytes(sff(REQUIRED | {(0, 0), (9000, 0), (9000, 1)}))
+            for command in commands:
+                argv = shlex.split(command)
+                if argv == ["--version"]:
+                    with self.assertRaises(SystemExit) as result:
+                        main(argv)
+                    self.assertEqual(result.exception.code, 0)
+                    continue
+                argv = [str(root / arg) if arg.startswith("./") or arg.endswith((".json", ".html"))
+                        else arg for arg in argv]
+                with patch("fightcheck.inspect.webbrowser.open") as launch, patch("tempfile.tempdir", tmp):
+                    self.assertEqual(main(argv), 0, command)
+                    if argv[0] == "inspect" and "-o" not in argv:
+                        launch.assert_called_once()
+            self.assertNotIn("visual", json.loads((root / "review.json").read_text())["fighters"][0])
+            self.assertIn('"before":', (root / "comparison.html").read_text(encoding="utf8"))
+
     def test_empty_public_build(self):
         with tempfile.TemporaryDirectory() as root:
             page = Path(root) / "index.html"

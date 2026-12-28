@@ -11,9 +11,11 @@
 <header><div class="wrap bar">
   <div class="brand"><i></i>FightCheck <small>V@version@</small></div>
   <span class="local">Offline review</span>
+  <a id="helpLink" href="#guide">How to use FightCheck</a>
+  <a id="returnLink" href="#inspect" hidden>← Back to inspector</a>
   <button hidden id="export">Export JSON ↓</button>
 </div></header>
-<main class="wrap">
+<main class="wrap" id="inspector">
   <div class="title"><h1>Fighter inspector</h1><div id="counts"></div></div>
   <section id="importer" aria-label="Load local fighters">
     <div class="pick">
@@ -90,16 +92,19 @@
       <div id="steps"></div>
       <button id="brief" class="accent">Copy AI review brief</button>
       <p id="feedback" role="status"></p>
+      <a id="aiHelp" href="#ai">How to review this fighter with AI →</a>
       <textarea id="copyText" hidden readonly aria-label="AI review brief"></textarea>
     </section>
   </div>
   <footer>Static file review · No game or AI model is running. Only share artwork and reports you have permission to share.</footer>
 </main>
+@guide@
 <script id="payload" type="application/json">@payload@</script>
 <script>@decoder@</script>
 <script id="rules" type="application/json">@rules@</script>
 <script id="scanner" type="text/plain">@worker@</script>
 <script>@app@</script>
 <script>@import@</script>
+<script>@navigation@</script>
 <!-- @licenses@ -->
 </body></html>

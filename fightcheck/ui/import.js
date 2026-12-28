@@ -129,6 +129,7 @@ document.addEventListener('drop', (event) => {
     .filter((i) => i.kind === 'file')
     .map((i) => i.webkitGetAsEntry?.() || i.getAsFile());
   if (!items.length) items.push(...event.dataTransfer.files);
+  if ($('#inspector').hidden) location.hash = 'inspect';
   zone.scrollIntoView({ block: 'nearest' });
   start((job) => collect(items, job));
 });
