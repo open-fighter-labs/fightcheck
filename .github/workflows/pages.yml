@@ -1,7 +1,6 @@
 name: Publish FightCheck scanner
 on:
-  release:
-    types: [published]
+  # The protected github-pages environment accepts main only. Run after release.
   workflow_dispatch:
 
 permissions:
@@ -13,6 +12,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
