@@ -39,4 +39,20 @@ Use the browser to scan each folder separately or run this command from the v0.2
 | Ticks per action | 16 | 16 |
 | SFF keys | 316 | 316 |
 
-The SFF hash stayed the same. The AIR hash changed. See [the saved comparison data](../../fightcheck/ui/tutorials.json) for build identities. The scan proves the three references resolve. We have not run this workaround in a game. Before adopting it, review all three effects in a trusted engine setup for a lingering final image or an unwanted flash.
+The SFF hash stayed the same. The AIR hash changed. See [the saved comparison data](../../fightcheck/ui/tutorials.json) for build identities. The scan confirms that each reference resolves.
+
+## Watch ticks 13 through 16 in IKEMEN GO
+
+Watch the red arc between the fighters. On ticks 13 and 14, both copies show it. Step forward twice to see the difference.
+
+| Effect | Original on ticks 15–16 | Test copy on ticks 15–16 |
+| --- | --- | --- |
+| Air blast · 11230 | The arc disappears above the fighters. | The arc stays in place until the blast ends. |
+| Ground blast · 11240 | The arc disappears at floor level. | The arc stays near the floor until the blast ends. |
+| Dragon flame · 11340 | The arc disappears before the next loop. | The arc travels with the falling projectile. |
+
+We used IKEMEN GO on Linux (revision `9097056`) in the Training Room with Genpaku on the left and an idle, invulnerable Kung Fu Man on the right. To isolate the bonus-mode effects we triggered the two blast helpers directly, then used the dragon head’s flame state to launch one projectile. We matched the slow captures by effect age and chose flames with zero horizontal velocity in both runs.
+
+For the warning check, start a fresh session for each action and build. The engine can suppress repeated warnings for the same missing sprite in a single session. All three original runs logged `missing sprite 1300,9`. None of the three test runs did. Each run also logged 11 unrelated Genpaku warnings.
+
+The hold preserves the 16-tick cycle. We did not test normal bonus-mode spawning, hits or balance. Check the effect at normal speed in your own setup before deciding whether the longer hold fits the artwork.

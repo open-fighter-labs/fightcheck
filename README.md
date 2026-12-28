@@ -55,7 +55,7 @@ Exit codes are 0 for a successful check, 1 for failures or inconclusive requeste
 Open **Community tutorials** in the scanner, or append `#tavi` or `#genpaku` to the scanner URL. You can save both comparisons as JSON. No fighter packages are included in the blank scanner.
 
 - [Tavi Rook · The invisible throw](docs/tutorials/tavi.md) shows the recorded IKEMEN GO lift before and after adding the missing reaction sprites.
-- [Ogata Genpaku · One sprite, three gaps](docs/tutorials/genpaku.md) compares a local AIR workaround with the original scan. Load the matching archive to see the effect sprites. The workaround still needs a gameplay test.
+- [Ogata Genpaku · One sprite, three gaps](docs/tutorials/genpaku.md) shows how a two-tick hold changes three effects in IKEMEN GO. Load the matching archive to see the effect sprites.
 
 [![Kung Fu Man throws Tavi in IKEMEN GO. She disappears in the original and stays visible after the repair.](docs/tutorials/tavi-throw.jpg)](docs/tutorials/tavi.md)
 

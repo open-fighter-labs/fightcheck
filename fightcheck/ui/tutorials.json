@@ -66,6 +66,76 @@
     },
     "credit": "Ogata Genpaku by KGenjuro",
     "source": "https://github.com/donswelt/Genpaku-Mugen/tree/f3b91fb92323a79749847d8d1f3fb26897c68b6c",
-    "workaround": "Local test copy only. Changed the final 1300,9 to 1300,8 on the three listed AIR lines. No matching sprite art was added. Static checks only. Visual intent and gameplay unverified."
+    "workaround": "Local test copy only. Changed the final 1300,9 to 1300,8 on the three listed AIR lines. No matching sprite art was added. The intended ending is unknown.",
+    "engineTest": {
+      "engine": "IKEMEN GO on Linux",
+      "revision": "9097056ff36da9019ab7820e0e19892372ca1078",
+      "binarySha256": "997da5ce561ac24c6eef2e9c87cfc2502c508fe5b5631d1dda0173e66c043c0f",
+      "stage": "stages/stage0.def",
+      "method": "Triggered the two blast helpers and one flame projectile directly against idle, invulnerable Kung Fu Man. Counted missing sprite 1300,9 warnings in a fresh session per action and build. Compared separate slow captures at matched effect ages and matched flame velocity.",
+      "limits": "11 unrelated Genpaku warnings per run. No natural bonus-mode playthrough or combat certification.",
+      "actions": [
+        {
+          "action": 11230,
+          "name": "Air blast",
+          "before": {
+            "missingSpriteWarnings": 1,
+            "redArcTicks": [
+              13,
+              14
+            ]
+          },
+          "after": {
+            "missingSpriteWarnings": 0,
+            "redArcTicks": [
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        {
+          "action": 11240,
+          "name": "Ground blast",
+          "before": {
+            "missingSpriteWarnings": 1,
+            "redArcTicks": [
+              13,
+              14
+            ]
+          },
+          "after": {
+            "missingSpriteWarnings": 0,
+            "redArcTicks": [
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        },
+        {
+          "action": 11340,
+          "name": "Dragon flame",
+          "before": {
+            "missingSpriteWarnings": 1,
+            "redArcTicks": [
+              13,
+              14
+            ]
+          },
+          "after": {
+            "missingSpriteWarnings": 0,
+            "redArcTicks": [
+              13,
+              14,
+              15,
+              16
+            ]
+          }
+        }
+      ]
+    }
   }
 }

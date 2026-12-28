@@ -60,7 +60,7 @@
 
   <section id="effectLesson" aria-label="Ogata Genpaku" hidden>
     <article>
-      <div class="proofLabel">SFF v1 · Static scan of a test copy</div>
+      <div class="proofLabel">SFF v1 · IKEMEN GO Training Room</div>
       <h2>Three effects ask for one missing sprite</h2>
       <p>
         Each effect ends with <code>1300,9</code>. Genpaku’s sprite archive stops at <code>1300,8</code> in
@@ -70,6 +70,7 @@
       <div id="sourceLine" aria-live="polite"></div>
       <div class="frameRows"></div>
       <p id="spriteNote"></p>
+      <p id="effectObservation" aria-live="polite"></p>
       <button id="jumpLine" hidden></button>
       <h3>What changed in the copy</h3>
       <p>
@@ -85,10 +86,11 @@
     </article>
     <aside>
       <h2>Before and after</h2>
-      <table id="effectResults" aria-label="Genpaku static scan comparison"></table>
+      <table id="effectResults" aria-label="Genpaku scan and IKEMEN GO comparison"></table>
       <p>
-        The three references now resolve. Each action still lasts 16 ticks. The visual result needs an in-game
-        test.
+        We triggered each effect in a fresh IKEMEN GO session per build. All three original runs logged
+        a missing <code>1300,9</code>. The test runs still logged 11 unrelated Genpaku warnings each.
+        These checks cover the effects only.
       </p>
       <hr />
       <h3>Try the same check</h3>

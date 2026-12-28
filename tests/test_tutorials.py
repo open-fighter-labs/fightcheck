@@ -54,3 +54,15 @@ class TutorialTests(unittest.TestCase):
             for action, line in [(11230, 2609), (11240, 2622), (11340, 2672)]
         ])
         self.assertEqual((after["missingKeys"], after["affected"]), ([], []))
+
+    def test_genpaku_engine_observations(self):
+        pair = self.evidence["genpaku"]
+        actions = pair["engineTest"]["actions"]
+        self.assertEqual([row["action"] for row in actions],
+                         [gap["action"] for gap in pair["before"]["affected"]])
+        for row in actions:
+            with self.subTest(action=row["action"]):
+                self.assertEqual(row["before"]["missingSpriteWarnings"], 1)
+                self.assertEqual(row["after"]["missingSpriteWarnings"], 0)
+                self.assertEqual(row["before"]["redArcTicks"], [13, 14])
+                self.assertEqual(row["after"]["redArcTicks"], [13, 14, 15, 16])

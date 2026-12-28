@@ -2,7 +2,7 @@
 const showLesson = (() => {
   const evidence = JSON.parse($('#lessonEvidence').textContent);
   const { tavi, genpaku } = evidence;
-  const names = ['Air blast', 'Ground blast', 'Flame'];
+  const effects = genpaku.engineTest.actions;
   const strip = $('.frameRows');
   const choices = $('.actionPick');
 
@@ -15,9 +15,10 @@ const showLesson = (() => {
       const title = el('th', label);
       title.scope = 'row';
       row.append(title);
-      for (const state of [pair.before, pair.after]) {
+      for (const side of ['before', 'after']) {
+        const state = pair[side];
         const cell = row.insertCell();
-        cell.textContent = value(state);
+        cell.textContent = value(state, side);
         if (label === 'Scan') cell.className = state.status;
       }
     }
@@ -38,6 +39,8 @@ const showLesson = (() => {
     ['Affected lines', (s) => s.affected.length],
     ['Ticks per effect', (s) => s.ticksPerAction],
     ['SFF keys', (s) => s.entries],
+    ['Runs warning on 1300,9', (_, side) =>
+      effects.filter((e) => e[side].missingSpriteWarnings).length + '/' + effects.length],
   ]);
   $('#saveEvidence').onclick = () =>
     download(
@@ -66,7 +69,16 @@ const showLesson = (() => {
   function compare(index) {
     const source = report?.fighters.find((f) => f.files?.['genpaku.sff'] === genpaku.before.sff);
     const archive = source && book(source);
-    const { action, line } = genpaku.before.affected[index];
+    const effect = effects[index];
+    const { action, line } = genpaku.before.affected.find((row) => row.action === effect.action);
+    const observation = $('#effectObservation');
+    observation.replaceChildren(el('strong', 'In IKEMEN GO · ' + effect.name + ' '));
+    observation.append(
+      'The original red arc disappeared after tick 14. In the test copy, ' +
+        (action === 11340
+          ? 'it followed the falling projectile through tick 16 before the next loop.'
+          : 'it stayed visible through tick 16. The blast ended on schedule.'),
+    );
     const jump = $('#jumpLine');
     const row = source?.visual.frames?.find(([a, n]) => a === action && n === line);
     jump.hidden = !row || ![genpaku.before.air, genpaku.after.air].includes(source?.files?.['genpaku.air']);
@@ -109,16 +121,16 @@ const showLesson = (() => {
       : 'Showing sprite keys. Load the matching Genpaku folder in the inspector to see the original effect artwork here.';
   }
 
-  names.forEach((name, i) => choices.append(button(name, () => compare(i))));
+  effects.forEach(({ name }, i) => choices.append(button(name, () => compare(i))));
   return (hash) => {
-    const effects = hash === '#genpaku';
-    $('#throwLesson').hidden = !hash || effects;
-    $('#effectLesson').hidden = !effects;
+    const showEffects = hash === '#genpaku';
+    $('#throwLesson').hidden = !hash || showEffects;
+    $('#effectLesson').hidden = !showEffects;
     for (const link of document.querySelectorAll('.lessons a')) {
-      if (link.hash === (effects ? '#genpaku' : '#tavi')) link.setAttribute('aria-current', 'page');
+      if (link.hash === (showEffects ? '#genpaku' : '#tavi')) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
-    if (effects) compare(0);
+    if (showEffects) compare(0);
     else {
       strip.replaceChildren();
       $('#jumpLine').onclick = null;
