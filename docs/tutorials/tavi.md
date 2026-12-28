@@ -56,7 +56,7 @@ The same pose can appear under several sprite IDs. Each axis tells the engine wh
 
 Use your own artwork's landmarks. If you use Fighter Factory, work in a copy of the sprite archive, add the required group and image numbers, set each axis and test the pose in the game. A full set of IDs can still produce a floating or sliding fighter if the axes are wrong.
 
-For this illustrated Character Engine format, the [reaction importer](https://github.com/decision-crafters/character-engine/blob/dba4109fbca9c8888dd9d50c5aa38b179151a543/src/exporters/mugen/reactions.mjs) accepts the original SFF, cropped PNGs and a reaction manifest. It supports unlinked, single-palette RGBA exports. Use a fresh output filename.
+For this illustrated Character Engine format, the [reaction importer](https://github.com/open-fighter-labs/character-engine/blob/dba4109fbca9c8888dd9d50c5aa38b179151a543/src/exporters/mugen/reactions.mjs) accepts the original SFF, cropped PNGs and a reaction manifest. It supports unlinked, single-palette RGBA exports. Use a fresh output filename.
 
     node src/exporters/mugen/reactions.mjs original.sff poses/reactions.json repaired.sff
 
@@ -75,7 +75,7 @@ The original build hash starts with **241db2f0ff48**. The repaired build starts 
 
 Tavi won four of ten matches against level 8 Kung Fu Man. The first match opened with a double KO and Kung Fu Man won the tiebreak. The shared benchmark expects one round per match, so we kept the original logs and ran an extra P1 match. That separate ten-single-round set verified at five wins and five losses, with a peak of 14 hits. The two sets share nine matches. They do not measure a change in balance.
 
-This test covered a specific [IKEMEN GO build](https://github.com/decision-crafters/Ikemen-GO/commit/9097056ff36da9019ab7820e0e19892372ca1078) and the stock Training Room. Native MUGEN 1.1 and Fighter Factory were not tested.
+This test covered a specific [IKEMEN GO build](https://github.com/open-fighter-labs/Ikemen-GO/commit/9097056ff36da9019ab7820e0e19892372ca1078) and the stock Training Room. Native MUGEN 1.1 and Fighter Factory were not tested.
 
 ## 6. Certify the tested release
 
@@ -112,7 +112,7 @@ Look for a successful exit, **signature** set to **verified** and **evidenceChec
 
 The issuer fingerprint identifies the signing key. The build digest identifies Tavi's files. The check covers six fighter files and 34 evidence files. It does not cover the ZIP wrapper or README. On failure, check your selected folder and trusted fingerprint, then obtain a clean copy before relying on the certificate.
 
-For an independent review of the match results, use [Character Engine at dba4109](https://github.com/decision-crafters/character-engine/tree/dba4109fbca9c8888dd9d50c5aa38b179151a543) and run the following from that checkout.
+For an independent review of the match results, use [Character Engine at dba4109](https://github.com/open-fighter-labs/character-engine/tree/dba4109fbca9c8888dd9d50c5aa38b179151a543) and run the following from that checkout.
 
     python3 -m benchmark verify /path/to/Tavi-IKEMEN-GO/evidence/benchmark
 
