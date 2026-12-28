@@ -71,11 +71,11 @@ class ScanTests(unittest.TestCase):
         self.sprite.write_bytes(sff([(1, 0)])[:-1])
         self.assertIn("SFF v2 directory", check(self.f)["errors"][0])
 
-    def test_unknown_sprite_coverage(self):
+    def test_malformed_legacy_directory(self):
         data = sff([])
         data[15] = 1
         self.sprite.write_bytes(data)
-        self.assertEqual(check(self.f)["status"], "warn")
+        self.assertIn("SFF v1 directory", check(self.f)["errors"][0])
 
     def test_missing_action_sprite(self):
         self.sprite.write_bytes(sff(REQUIRED))

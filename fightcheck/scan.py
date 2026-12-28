@@ -1,11 +1,10 @@
 """Static checks. Never invoke the game or interpret fighter scripts."""
 
 import re
-import struct
-from collections import Counter
 from pathlib import PurePosixPath
 
 from .files import fingerprint, inventory
+from .sff import read_directory
 
 # Elecbyte's required get-hit sprites, including variants with different axes.
 REQUIRED = {(g + variant, index * 10)
@@ -44,29 +43,14 @@ def definition(folder):
 
 
 def sprite_ids(path):
-    with path.open("rb") as f:
-        header = f.read(68)
-        if len(header) != 68 or header[:12] != b"ElecbyteSpr\0":
-            raise ValueError(f"{path.name}: invalid SFF header")
-        if header[15] == 1:
-            return None
-        if header[15] != 2:
-            raise ValueError(f"{path.name}: unknown SFF version")
-        offset, count = struct.unpack_from("<II", header, 36)
-        if not 0 < count <= 500000 or offset < 68 or offset + count * 28 > path.stat().st_size:
-            raise ValueError(f"{path.name}: invalid or oversized SFF v2 directory")
-        f.seek(offset)
-        rows = f.read(count * 28)
-        if len(rows) != count * 28:
-            raise ValueError(f"{path.name}: truncated SFF directory")
-        return Counter(struct.iter_unpack("<HH24x", rows))
+    return read_directory(path)[1]
 
 
 def keys(pairs):
     return [f"{a},{b}" for a, b in sorted(pairs)]
 
 
-def check(folder):
+def check(folder, *, visual=None):
     info = dict(folder=folder.name, errors=[], warnings=[], runtime={"status": "untested"})
     errors, warnings = info["errors"], info["warnings"]
     try:
@@ -84,7 +68,7 @@ def check(folder):
             if not sep or not value:
                 continue
             if section == "info":
-                if key in ("name", "displayname"):
+                if key in ("name", "displayname", "author"):
                     info[key] = value
                 if key == "localcoord" and not re.fullmatch(r"\d+\s*,\s*\d+", value):
                     errors.append(f"{manifest.name}:{n} expected localcoord = width,height")
@@ -122,43 +106,56 @@ def check(folder):
             resolved[key] = folder / ref
         for path in sorted({v for k, v in resolved.items() if k in ("cmd", "cns") or k.startswith("st")}):
             warnings.extend(portability(path))
+        if visual is not None:
+            visual["sources"] = {k: v for k, v in resolved.items() if k.startswith("pal") or k == "sprite"}
         ids = None
         if "sprite" in resolved:
-            ids = sprite_ids(resolved["sprite"])
-            if ids is None:
-                warnings.append("SFF v1 directory not checked. Sprite coverage unknown")
-            else:
-                missing = REQUIRED - ids.keys()
-                info["sprites"] = dict(total=len(ids), required=len(REQUIRED) - len(missing),
-                                       throw=len(THROW & ids.keys()), missing=keys(missing))
-                if max(ids.values()) > 1:
-                    warnings.append("Duplicate sprite keys in SFF. Review sprite order")
-                if missing:
-                    warnings.append(f"Missing {len(missing)}/63 reaction sprites. Check throw poses and axes")
-                if not {(9000, 0), (9000, 1)} <= ids.keys():
-                    warnings.append("Check select and versus portraits 9000,0 and 9000,1")
+            version, ids = read_directory(resolved["sprite"], visual)
+            missing = REQUIRED - ids.keys()
+            portraits = {(9000, 0), (9000, 1)} - ids.keys()
+            info["sprites"] = dict(version=version, total=len(ids), required=len(REQUIRED) - len(missing),
+                                   throw=len(THROW & ids.keys()), missing=keys(missing),
+                                   missingThrow=keys(THROW - ids.keys()), missingPortraits=keys(portraits))
+            if max(ids.values()) > 1:
+                warnings.append("Duplicate sprite keys in SFF. Review sprite order")
+            if missing:
+                warnings.append(f"Missing {len(missing)}/63 reaction sprites. Check throw poses and axes")
+            if portraits:
+                warnings.append("Check select and versus portraits 9000,0 and 9000,1")
         if "anim" in resolved:
             air = resolved["anim"]
-            actions, refs = set(), {}
+            info["animationFile"] = air.relative_to(folder).as_posix()
+            actions, refs, gaps = set(), {}, []
+            current = None
+            frames = 0
             for n, line in lines(air):
                 action = re.fullmatch(r"\[\s*begin\s+action\s+(-?\d+)\s*\]", line, re.I)
                 frame = re.match(r"(\d+)\s*,\s*(\d+)\s*,", line)
                 if action:
-                    number = int(action[1])
-                    if number in actions:
-                        warnings.append(f"{air.name}:{n} duplicate action {number}")
-                    actions.add(number)
-                elif frame:
-                    refs.setdefault((int(frame[1]), int(frame[2])), n)
+                    current = int(action[1])
+                    if current in actions:
+                        warnings.append(f"{air.name}:{n} duplicate action {current}")
+                    actions.add(current)
+                elif frame and current is not None:
+                    frames += 1
+                    if frames > 250_000:
+                        raise ValueError("AIR exceeds the 250,000 frame review limit")
+                    pair = int(frame[1]), int(frame[2])
+                    refs.setdefault(pair, n)
+                    if ids is not None and pair not in ids:
+                        gaps.append(dict(sprite="%d,%d" % pair, action=current, line=n))
+                    if visual is not None:
+                        visual.setdefault("frames", []).append((current, n, "%d,%d" % pair))
             info.update(actions=len(actions), referencedSprites=len(refs))
             if 0 not in actions:
                 errors.append(f"{air.name}: missing standing action 0")
             if ids is not None:
                 absent = refs.keys() - ids.keys()
-                info["missingReferences"] = keys(absent)
-                if absent:
-                    g, i = min(absent, key=refs.get)
-                    errors.append(f"{air.name}:{refs[g,i]} missing sprite {g},{i} ({len(absent)} unresolved)")
+                info.update(missingReferences=keys(absent), missingFrames=gaps)
+                if gaps:
+                    first = gaps[0]
+                    errors.append(f"{air.name}:{first['line']} missing sprite {first['sprite']} "
+                                  f"({len(absent)} unresolved, {len(gaps)} frame lines)")
     except (OSError, ValueError, RecursionError) as exc:
         errors.append(str(exc))
     info["status"] = "fail" if errors else "warn" if warnings else "pass"

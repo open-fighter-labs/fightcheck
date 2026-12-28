@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>FightCheck · Visual fighter inspector</title>
+<style>@styles@</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><i></i>FightCheck <small>V@version@</small></div>
+  <span class="local">Offline review</span>
+  <button id="export">Export JSON ↓</button>
+</div></header>
+<main class="wrap">
+  <div class="title"><h1>Fighter inspector</h1><div id="counts"></div></div>
+  <nav id="roster" aria-label="Select fighter"></nav>
+  <div class="work">
+    <section class="panel">
+      <div class="strip"><h2 id="name"></h2><span id="format"></span></div>
+      <div class="toolbar" id="poses" role="group" aria-label="View a pose"></div>
+      <div id="stage">
+        <div class="view" id="primary"><span class="tag" id="currentTag"></span><div class="board"></div></div>
+        <div class="view" id="comparison" hidden><span class="tag" id="compareTag"></span><div class="board"></div></div>
+      </div>
+      <div class="readout"><span id="dimensions"></span><span id="origin"></span></div>
+      <div class="controls">
+        <label>Sprite<select id="sprite"></select></label>
+        <label>Palette<select id="palette"></select></label>
+        <label>Canvas<select id="background"><option>Grid</option><option>Light</option><option>Dark</option><option>Pink</option></select></label>
+      </div>
+      <div class="toolbar options">
+        <button id="native" aria-pressed="false">1:1</button>
+        <button id="axis" aria-pressed="false">Axes</button>
+        <button id="mask" aria-pressed="true">Mask color 0</button>
+        <button id="save">Save PNG ↓</button>
+      </div>
+      <div class="sequence" hidden>
+        <label>Animation<select id="action"></select></label>
+        <label>Frame<select id="line"></select></label>
+        <button id="prev" aria-label="Previous frame">←</button>
+        <button id="next" aria-label="Next frame">→</button>
+      </div>
+      <div class="colors"><div id="swatches"></div><output id="color"></output></div>
+      <p id="paletteNote"></p>
+      <div class="compare">
+        <button id="previous" hidden>Compare earlier build</button>
+        <label id="drop">Compare your artwork · Drop or choose PNG<input id="art" type="file" accept="image/png"></label>
+        <button id="clear" hidden>Clear</button>
+      </div>
+      <p id="artInfo" role="status"></p>
+    </section>
+    <section class="panel review">
+      <div class="strip"><h2>Inspection</h2><span id="state"></span></div>
+      <div id="metrics"></div>
+      <div class="tabs" role="group" aria-label="Review category">
+        <button id="frames">AIR gaps</button>
+        <button id="throws">Throws</button>
+        <button id="checks">Files</button>
+      </div>
+      <p id="hint"></p>
+      <div id="results"></div>
+      <div id="steps"></div>
+      <button id="brief" class="accent">Copy AI review brief</button>
+      <p id="feedback" role="status"></p>
+      <textarea id="copyText" hidden readonly aria-label="AI review brief"></textarea>
+    </section>
+  </div>
+  <footer>Static file review · No game or AI model is running. Only share artwork and reports you have permission to share.</footer>
+</main>
+<script id="payload" type="application/json">@payload@</script>
+<script>@decoder@</script>
+<script>@app@</script>
+<!-- @licenses@ -->
+</body></html>

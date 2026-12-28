@@ -2,11 +2,23 @@
 
 Find which MUGEN or IKEMEN GO fighters need attention before adding them to a roster. Check a single extracted folder or a whole roster locally. The scanner reads files without changing them or sending them anywhere. No account, certificate, engine or Character Engine installation is needed.
 
-**[v0.1.0 Community Preview](https://github.com/open-fighter-labs/fightcheck/releases/tag/v0.1.0)** · [Tavi tutorial](docs/tutorials/tavi.md) · [Report a compatibility issue](https://github.com/open-fighter-labs/fightcheck/issues/new?template=compatibility.md)
+**[Previous release · v0.1.0 Community Preview](https://github.com/open-fighter-labs/fightcheck/releases/tag/v0.1.0)** · [Tavi tutorial](docs/tutorials/tavi.md) · [Report a compatibility issue](https://github.com/open-fighter-labs/fightcheck/issues/new?template=compatibility.md)
 
-## Try it
+## Visual inspector · v0.2.0 in review
 
-Download and extract the [source ZIP](https://github.com/open-fighter-labs/fightcheck/archive/refs/tags/v0.1.0.zip). Open a terminal in the extracted folder and use Python 3.10 or newer. Replace the example paths with your own. On Windows, replace `python3` with `py`.
+[Open the artist and AI guide](docs/inspector.md). Select a fighter, inspect a pose, switch palettes and compare your own PNG. Jump from a missing sprite to the exact AIR line. Export the findings for a teammate or an AI assistant. No uploads or model access are required.
+
+Use this checkout with Python 3.10 or newer. The first command opens a folder picker on desktops with Tk.
+
+    python3 -m fightcheck inspect
+    python3 -m fightcheck inspect ./chars -o review.html
+    python3 -m fightcheck inspect ./chars --json -o review.json
+
+Keep the HTML private. It embeds the fighters’ sprite archives. The JSON omits artwork.
+
+## Try the scanner
+
+Open a terminal in the extracted source folder. Replace the example paths with your own. On Windows, replace `python3` with `py`.
 
     python3 -m fightcheck scan /path/to/chars
     python3 -m fightcheck scan /path/to/chars/kfm
@@ -35,7 +47,7 @@ Exit codes are 0 for a successful check, 1 for failures or inconclusive requeste
 Each immediate subfolder is one candidate. Use a matching folder/folder.def or one unambiguous DEF with a Files section. Keep unrelated folders out of the roster. No archive extraction. Symlinks, special files and parent directory references are refused. Snapshot folders before scanning and do not modify them mid-scan.
 
 - Checks required DEF entries, common file references, filename case, localcoord syntax, empty files and SHA-256 file identities. The engine may supply common1.cns.
-- Reads SFF v2 directory keys, checks for 63 standard get-hit sprites, an 11-key KFM throw subset, both portraits and missing AIR references. SFF v1 coverage is reported as unknown. Pixel data and axis placement need visual review.
+- Reads SFF v1 and v2 directory keys, checks for 63 standard get-hit sprites, an 11-key KFM throw subset, both portraits and missing AIR references. Pixel data and axis placement need visual review.
 - Checks action 0, duplicate actions and two MUGEN 1.1 portability patterns seen in The Open Door. These are review hints. Full CNS/CMD parsing, custom engine extensions, balance and safety are outside scope.
 - Limits text inputs to 32 MiB per file and SFF directories to 500,000 entries. Use isolation for untrusted downloads. Never execute untrusted games or fighters.
 

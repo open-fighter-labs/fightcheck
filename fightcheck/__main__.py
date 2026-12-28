@@ -52,12 +52,20 @@ def main(argv=None):
     scan.add_argument("--strict", action="store_true", help="fail on warnings too")
     scan.add_argument("--trusted-game", type=Path, metavar="DIR",
                       help="execute trusted IKEMEN GO Linux and fighters in temporary copies")
+    view = subs.add_parser("inspect", help="open the visual inspector or export a structured review")
+    view.add_argument("path", nargs="?", type=Path, help="fighter or roster (opens a folder picker if omitted)")
+    view.add_argument("--before", type=Path, help="earlier fighter or roster for side-by-side review")
+    view.add_argument("--json", action="store_true", help="export metadata and repair suggestions without art")
+    view.add_argument("-o", "--output", type=Path, help="write a new file instead of opening the browser")
     cert = subs.add_parser("verify", help="verify an optional signed kit against a pinned key")
     cert.add_argument("path", type=Path)
     cert.add_argument("--kit", type=Path, required=True)
     cert.add_argument("--issuer-sha256", required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == "inspect":
+            from .inspect import run
+            return run(args)
         if args.command == "verify":
             print(json.dumps(verify(args.path, args.kit, args.issuer_sha256), indent=2))
             return 0

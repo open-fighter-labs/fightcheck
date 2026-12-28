@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fightcheck"
-version = "0.1.0"
+version = "0.2.0"
 description = "Offline MUGEN and IKEMEN GO roster diagnostics"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -18,3 +18,6 @@ fightcheck = "fightcheck.__main__:main"
 
 [tool.setuptools]
 packages = ["fightcheck"]
+
+[tool.setuptools.package-data]
+fightcheck = ["ui/*.html", "ui/*.js", "ui/*.css", "ui/*.woff2", "ui/*-OFL.txt"]
