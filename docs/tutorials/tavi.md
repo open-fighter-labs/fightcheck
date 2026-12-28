@@ -4,6 +4,12 @@ Kung Fu Man grabs Tavi Rook. His arms go up, Tavi vanishes, and her health drops
 
 Tavi's own 96 animations referenced 474 distinct sprites. Every one was present. The missing references came from **the other fighter's throw**.
 
+![Left, Kung Fu Man lifts empty air. Right, Tavi stays visible throughout the throw.](tavi-throw.jpg)
+
+[Download the 53-second video](https://github.com/decision-crafters/fightcheck/releases/download/v0.1.0/Tavi-Certification-Tutorial.mp4) · [Download the offline guide](https://github.com/decision-crafters/fightcheck/releases/download/v0.1.0/Tavi-FightCheck-Guide.html)
+
+The offline guide includes chapter controls and an optional local verifier. Download it and open the HTML file in a recent browser. No account is required.
+
 ## 1. Reproduce the same move
 
 Use a separate test installation of IKEMEN GO. Keep a backup of the original fighter and use trusted files. Pick Kung Fu Man as P1, Tavi as P2, and the Training Room stage. Leave Tavi idle. Walk right until the two fighters touch. Hold forward and press the in-game **Y** button once. The default P1 keyboard binding on our build was **S**.
@@ -12,11 +18,11 @@ Watch the lift, rotation, release and landing. Check the engine log for this lin
 
     WARNING: chars/kfm/kfm.air, action 820: missing sprite 5000,0
 
-The filename points to the animation requesting the sprite. Kung Fu Man's state 820 uses ChangeAnim2 to play his throw animation on the captured fighter. Tavi supplies the pictures. Check her sprite archive before editing Kung Fu Man.
+The filename identifies the animation requesting the sprite. Kung Fu Man's state 820 uses ChangeAnim2 to play his throw animation on the captured fighter. Tavi supplies the pictures. Check her sprite archive before editing Kung Fu Man.
 
 ## 2. Scan a copy of the fighter
 
-From a [FightCheck checkout](https://github.com/decision-crafters/fightcheck) with Python 3.10 or newer, point the scanner at the extracted character folder. Replace the paths with your own. Use py in place of python3 on Windows.
+From an extracted [FightCheck source ZIP](https://github.com/decision-crafters/fightcheck/archive/refs/tags/v0.1.0.zip) with Python 3.10 or newer, point the scanner at the extracted character folder. Replace the paths with your own. Use py in place of python3 on Windows.
 
     python3 -m fightcheck scan ./before/od_tavi
     python3 -m fightcheck scan ./before/od_tavi --json > before.json
@@ -32,6 +38,8 @@ Look for the missing IDs under **sprites.missing**. Also check **missingReferenc
 | Missing sprite warnings in action 820 | 11 | 0 |
 | HP after recovery | 922 | 922 |
 
+Compare the [original scan](../../examples/tavi-before.json) with the [repaired scan](../../examples/tavi-after.json). Both reports say **untested** under runtime because these files capture static scans. The gameplay results below come from separate tests.
+
 ## 3. Repair the poses and anchors
 
 FightCheck diagnoses problems and leaves the files alone. We posed Tavi in OpenBone, rendered 23 transparent drawings and added 63 sprite entries to a copy of her SFF v2 archive. We preserved all 531 original sprite images and their axes.
@@ -43,6 +51,8 @@ The same pose can appear under several sprite IDs. Each axis tells the engine wh
 | 5010,10 | Feet | 162, 370 |
 | 5011,10 | Midsection | 154, 174 |
 | 5012,10 | Head | 244, 34 |
+
+![The same Tavi drawing positioned by the feet, midsection and head axes.](tavi-anchors.png)
 
 Use your own artwork's landmarks. If you use Fighter Factory, work in a copy of the sprite archive, add the required group and image numbers, set each axis and test the pose in the game. A full set of IDs can still produce a floating or sliding fighter if the axes are wrong.
 

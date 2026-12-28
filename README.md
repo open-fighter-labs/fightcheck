@@ -2,9 +2,11 @@
 
 Find which MUGEN or IKEMEN GO fighters need attention before adding them to a roster. Check a single extracted folder or a whole roster locally. The scanner reads files without changing them or sending them anywhere. No account, certificate, engine or Character Engine installation is needed.
 
+**[v0.1.0 Community Preview](https://github.com/decision-crafters/fightcheck/releases/tag/v0.1.0)** · [Tavi tutorial](docs/tutorials/tavi.md) · [Report a compatibility issue](https://github.com/decision-crafters/fightcheck/issues/new?template=compatibility.md)
+
 ## Try it
 
-Use Python 3.10 or newer from this repository. On Windows, replace `python3` with `py`.
+Download and extract the [source ZIP](https://github.com/decision-crafters/fightcheck/archive/refs/tags/v0.1.0.zip). Open a terminal in the extracted folder and use Python 3.10 or newer. Replace the example paths with your own. On Windows, replace `python3` with `py`.
 
     python3 -m fightcheck scan /path/to/chars
     python3 -m fightcheck scan /path/to/chars/kfm
@@ -23,6 +25,8 @@ Keep redirected output outside the input. For a permanent command, install with
 Exit codes are 0 for a successful check, 1 for failures or inconclusive requested rounds, and 2 for CLI usage errors. Add --strict to fail on warnings, including runtime warnings from the opponent.
 
 ## First community tutorial
+
+[![Kung Fu Man throws Tavi in IKEMEN GO. She disappears in the original and stays visible after the repair.](docs/tutorials/tavi-throw.jpg)](docs/tutorials/tavi.md)
 
 [Why does Tavi disappear during a throw?](docs/tutorials/tavi.md) follows a real IKEMEN GO failure from the first missing sprite through the repair, ten-match benchmark and optional signed release. Learn how to check the exact files you received and what the certificate covers.
 
@@ -47,4 +51,4 @@ A completed round can contain warnings. Results include both players, final HP, 
 
 See the [six-fighter example](examples/open-door.md), [optional signature verification](docs/verification.md), [community topics](docs/community.md) and [contribution guide](CONTRIBUTING.md).
 
-MIT licensed. No fighters, engine binaries or third-party artwork are distributed here. Independent project with no vendor endorsement.
+FightCheck code is MIT licensed. The example footage illustrates gameplay. Game assets and fighters are outside the software license. No engine binaries are included. Independent project with no vendor endorsement.
