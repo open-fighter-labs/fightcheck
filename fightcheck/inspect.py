@@ -9,7 +9,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from . import __version__
-from .scan import check, discover, keys, THROW
+from .scan import check, discover, keys, MANDATORY, REQUIRED, THROW
 
 LIMIT = 192 * 1024 * 1024
 
@@ -37,25 +37,37 @@ def _visual_data(visual, item, remaining):
     return size
 
 
+ADVICE = {
+    "archive": "Check the DEF and sprite archive before judging coverage.",
+    "palette": "Locate the original ACT palette or correct the palette path in the DEF.",
+    "case": "Match the capitalization of DEF paths to the actual filenames.",
+    "frames": "Check the flagged AIR lines. Correct the key or restore the intended sprite in a copy.",
+    "throws": "Check the missing throw poses and their axes. Test the lift, release and landing.",
+    "reactions": "Review the missing reaction poses and their axes.",
+    "portraits": "Check the character-select and versus portraits.",
+    "default": "Review recorded messages and inspect stance, alignment and transparency by eye.",
+}
+
+
 def advice(item):
     steps = []
     sprites = item.get("sprites", {})
     if not sprites:
-        steps.append("Check the DEF and sprite archive before judging coverage.")
+        steps.append(ADVICE["archive"])
     if any("pal" in m and "missing" in m for m in item["errors"]):
-        steps.append("Locate the original ACT palette or correct the palette path in the DEF.")
+        steps.append(ADVICE["palette"])
     if any("filename case" in m for m in item["warnings"]):
-        steps.append("Match the capitalization of DEF paths to the actual filenames.")
+        steps.append(ADVICE["case"])
     if item.get("missingFrames"):
-        steps.append("Check the flagged AIR lines. Correct the key or restore the intended sprite in a copy.")
+        steps.append(ADVICE["frames"])
     if sprites.get("missingThrow"):
-        steps.append("Check the missing throw poses and their axes. Test the lift, release and landing.")
+        steps.append(ADVICE["throws"])
     elif sprites.get("missing"):
-        steps.append("Review the missing reaction poses and their axes.")
+        steps.append(ADVICE["reactions"])
     if sprites.get("missingPortraits"):
-        steps.append("Check the character-select and versus portraits.")
+        steps.append(ADVICE["portraits"])
     if not steps:
-        steps.append("Review recorded messages and inspect stance, alignment and transparency by eye.")
+        steps.append(ADVICE["default"])
     return steps
 
 
@@ -92,14 +104,15 @@ def inspect(path, before=None, *, include_art=False):
                 fighters=fighters)
 
 
-def render(data):
+def render(data=None):
+    """Bundle the standalone browser scanner, optionally with an initial review."""
     ui = files("fightcheck").joinpath("ui")
 
     def text(name):
         return ui.joinpath(name).read_text(encoding="utf8")
 
     css = text("style.css")
-    licenses = []
+    licenses = [text("FightCheck-MIT.txt")]
     for font in ["anton", "manrope"]:
         css = css.replace("@" + font + "@", _encode(ui.joinpath(font + ".woff2").read_bytes()))
         licenses.append(text(font.capitalize() + "-OFL.txt"))
@@ -109,7 +122,10 @@ def render(data):
     template = text("index.html").replace("@styles@", css).replace("@decoder@", text("sprites.js"))
     template = template.replace("@app@", text("app.js")).replace("@version@", __version__)
     template = template.replace("@licenses@", "\n".join(licenses).replace("--", "—"))
-    return template.replace("@payload@", payload)
+    rules = dict(format="fightcheck-inspector/1", version=__version__, mandatory=MANDATORY,
+                 required=keys(REQUIRED), throwKeys=keys(THROW), advice=ADVICE)
+    template = template.replace("@rules@", json.dumps(rules)).replace("@worker@", text("scanner.js"))
+    return template.replace("@import@", text("import.js")).replace("@payload@", payload)
 
 
 def run(args):

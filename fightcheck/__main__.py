@@ -52,6 +52,8 @@ def main(argv=None):
     scan.add_argument("--strict", action="store_true", help="fail on warnings too")
     scan.add_argument("--trusted-game", type=Path, metavar="DIR",
                       help="execute trusted IKEMEN GO Linux and fighters in temporary copies")
+    browser = subs.add_parser("browser", help="build a standalone HTML scanner without fighter data")
+    browser.add_argument("-o", "--output", type=Path, required=True, help="new HTML file to create")
     view = subs.add_parser("inspect", help="open the visual inspector or export a structured review")
     view.add_argument("path", nargs="?", type=Path, help="fighter or roster (opens a folder picker if omitted)")
     view.add_argument("--before", type=Path, help="earlier fighter or roster for side-by-side review")
@@ -63,6 +65,12 @@ def main(argv=None):
     cert.add_argument("--issuer-sha256", required=True)
     args = parser.parse_args(argv)
     try:
+        if args.command == "browser":
+            from .inspect import render
+            html = render()
+            with args.output.open("x", encoding="utf-8") as target:
+                target.write(html)
+            return 0
         if args.command == "inspect":
             from .inspect import run
             return run(args)

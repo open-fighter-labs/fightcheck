@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; worker-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'">
 <title>FightCheck · Visual fighter inspector</title>
 <style>@styles@</style>
 </head>
@@ -11,12 +11,38 @@
 <header><div class="wrap bar">
   <div class="brand"><i></i>FightCheck <small>V@version@</small></div>
   <span class="local">Offline review</span>
-  <button id="export">Export JSON ↓</button>
+  <button hidden id="export">Export JSON ↓</button>
 </div></header>
 <main class="wrap">
   <div class="title"><h1>Fighter inspector</h1><div id="counts"></div></div>
-  <nav id="roster" aria-label="Select fighter"></nav>
-  <div class="work">
+  <section id="importer" aria-label="Load local fighters">
+    <div class="pick">
+      <svg viewBox="0 0 88 68" aria-hidden="true" fill="currentColor">
+        <path d="M4 8h6V3h24v5h7v5h35v6h6v8H66v-5H22v5h-6v26H4z" opacity=".55"/>
+        <path d="M21 30h59v5h6v6h-4v8h-4v8h-4v7H4v-6h4v-7h4v-8h4v-8h5z"/>
+        <path d="M42 35h7v11h7v4h-4v4h-4v4h-5v-4h-4v-4h-4v-4h7z" fill="#14161e"/>
+      </svg>
+      <div><h2>Drop a fighter folder here</h2>
+      <p>Open an extracted MUGEN or IKEMEN GO fighter, a roster folder, or a single SFF.</p></div>
+    </div>
+    <div class="pickButtons">
+      <button id="openFolder" class="accent">Choose folder</button>
+      <button id="openFiles">Choose files</button>
+      <button id="forget" hidden>Clear review</button>
+      <button id="cancelScan" hidden>Cancel scan</button>
+      <input hidden id="folderFiles" type="file" webkitdirectory multiple>
+      <input hidden id="looseFiles" type="file" multiple>
+    </div>
+    <p id="scanStatus" role="status" aria-live="polite">Files stay on this device. No uploads or installation.</p>
+    <noscript>Enable JavaScript to inspect files locally.</noscript>
+  </section>
+  <div class="tips">
+    <div><b>01</b><h2>Check the files</h2><p>Choose the folder with the DEF and its supporting files. Extract ZIPs first.</p></div>
+    <div><b>02</b><h2>Inspect the art</h2><p>Step through poses, switch palettes and compare a replacement PNG side by side.</p></div>
+    <div><b>03</b><h2>Trace a gap</h2><p>Find the exact animation line that needs a sprite. Export the findings without the art.</p></div>
+  </div>
+  <nav hidden id="roster" aria-label="Select fighter"></nav>
+  <div class="work" hidden>
     <section class="panel">
       <div class="strip"><h2 id="name"></h2><span id="format"></span></div>
       <div class="toolbar" id="poses" role="group" aria-label="View a pose"></div>
@@ -71,6 +97,9 @@
 </main>
 <script id="payload" type="application/json">@payload@</script>
 <script>@decoder@</script>
+<script id="rules" type="application/json">@rules@</script>
+<script id="scanner" type="text/plain">@worker@</script>
 <script>@app@</script>
+<script>@import@</script>
 <!-- @licenses@ -->
 </body></html>

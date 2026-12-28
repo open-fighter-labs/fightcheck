@@ -8,13 +8,25 @@ Find which MUGEN or IKEMEN GO fighters need attention before adding them to a ro
 
 [Open the artist and AI guide](docs/inspector.md). Select a fighter, inspect a pose, switch palettes and compare your own PNG. Jump from a missing sprite to the exact AIR line. Export the findings for a teammate or an AI assistant. No uploads or model access are required.
 
-Use this checkout with Python 3.10 or newer. The first command opens a folder picker on desktops with Tk.
+### Scan in a browser
+
+Open the standalone FightCheck HTML in a modern desktop browser. Drop an extracted fighter folder, several folders together, or a roster. **Choose folder** keeps subfolders intact. For a quick art review, drop a single SFF v1 or v2. A loose archive gets a warning because FightCheck needs the full folder to check animation and file references. The browser scanner works locally with no installation, server-side processing, or account.
+
+To build a blank copy from this checkout for offline use or an HTTPS static site, run the following once with Python 3.10 or newer.
+
+    python3 -m fightcheck browser -o index.html
+
+The standalone page contains no fighters. See [browser instructions and limits](docs/inspector.md#scan-in-the-browser).
+
+### Scan from Python
+
+The first command opens a folder picker on desktops with Tk.
 
     python3 -m fightcheck inspect
     python3 -m fightcheck inspect ./chars -o review.html
     python3 -m fightcheck inspect ./chars --json -o review.json
 
-Keep the HTML private. It embeds the fighters’ sprite archives. The JSON omits artwork.
+Keep preloaded HTML reports from `inspect` private. They embed the fighters’ sprite archives. The JSON omits artwork.
 
 ## Try the scanner
 

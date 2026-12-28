@@ -20,4 +20,4 @@ fightcheck = "fightcheck.__main__:main"
 packages = ["fightcheck"]
 
 [tool.setuptools.package-data]
-fightcheck = ["ui/*.html", "ui/*.js", "ui/*.css", "ui/*.woff2", "ui/*-OFL.txt"]
+fightcheck = ["ui/*.html", "ui/*.js", "ui/*.css", "ui/*.woff2", "ui/*.txt"]

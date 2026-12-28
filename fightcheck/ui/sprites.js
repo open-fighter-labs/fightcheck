@@ -1,6 +1,7 @@
 // Bounded, lazy decoding of individual SFF images. No fighter scripts are read here.
 const SpriteBook = (() => {
-  const bytes = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
+  const bytes = (data) =>
+    typeof data === 'string' ? Uint8Array.from(atob(data), (c) => c.charCodeAt(0)) : data;
   function need(value, message = 'Invalid sprite data') {
     if (!value) throw Error(message);
   }

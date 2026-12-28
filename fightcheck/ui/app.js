@@ -1,6 +1,6 @@
 'use strict';
 const $ = (s) => document.querySelector(s);
-const report = JSON.parse($('#payload').textContent);
+let report;
 const el = (tag, text = '', cls = '') => {
   const n = document.createElement(tag);
   n.className = cls;
@@ -15,7 +15,10 @@ const button = (text, click) => {
 const pressed = (target, on) => target.setAttribute('aria-pressed', String(on));
 const on = (id) => $(id).getAttribute('aria-pressed') === 'true';
 const nameOf = (f) => f.displayname || f.name || f.folder;
-const noArt = (key, value) => (key === 'visual' ? undefined : value);
+// Omit image payloads only on fighter records. An inventory can itself contain a file named visual.
+function noArt(key, value) {
+  return key === 'visual' && typeof value === 'object' ? undefined : value;
+}
 const books = new WeakMap();
 function book(item) {
   if (!item?.visual.sff) return null;
@@ -55,36 +58,59 @@ function firstPose(f) {
     '0,0'
   );
 }
-const totals = report.summary;
-const count = report.fighters.length;
-$('#counts').append(
-  el('span', count + (count === 1 ? ' fighter' : ' fighters')),
-  el('span', (totals.pass || 0) + ' passed', 'pass'),
-  ...(totals.warn ? [el('span', totals.warn + ' with warnings', 'warn')] : []),
-  el('span', (totals.fail || 0) + ' failed', 'fail'),
-);
-for (const [idx, f] of report.fighters.entries()) {
-  const card = button('', () => selectFighter(idx)),
-    face = el('div', '', 'face'),
-    label = el('div');
-  card.className = 'card';
-  label.append(el('strong', nameOf(f)), el('span', f.status, 'flag ' + f.status));
-  face.textContent = String(idx + 1).padStart(2, '0');
-  card.append(face, label);
-  $('#roster').append(card);
-  const observer = new IntersectionObserver((entries) => {
-    if (!entries.some((e) => e.isIntersecting)) return;
-    observer.disconnect();
-    const data = book(f);
-    if (!data) return;
-    const canvas = el('canvas');
-    const k = data.entries.has('9000,1') ? '9000,1' : firstPose(f);
-    data
-      .paint(canvas, k, '')
-      .then(() => face.replaceChildren(canvas))
-      .catch(() => {});
-  });
-  observer.observe(card);
+const observers = [];
+function showReport(next) {
+  report = next;
+  for (const observer of observers) observer.disconnect();
+  observers.length = 0;
+  $('#roster').replaceChildren();
+  $('#counts').replaceChildren();
+  $('.work').hidden = $('#roster').hidden = $('#export').hidden = !report;
+  $('#importer').classList.toggle('compact', !!report);
+  if (!report) {
+    // Release any cached sprite references, copied text and pending canvas draws.
+    scene++;
+    active = selected = artwork = actions = byKey = null;
+    for (const node of document.querySelectorAll(
+      '.board, #results, #steps, #metrics, #poses, #sprite, #palette, #action, #line, #swatches, #name, #hint, #artInfo, #paletteNote, #feedback, #color, #format, #origin, #dimensions, #currentTag, #state',
+    ))
+      node.replaceChildren();
+    $('#copyText').value = $('#art').value = '';
+    return;
+  }
+  const totals = report.summary;
+  const count = report.fighters.length;
+  $('#counts').append(
+    el('span', count + (count === 1 ? ' fighter' : ' fighters')),
+    el('span', (totals.pass || 0) + ' passed', 'pass'),
+    ...(totals.warn ? [el('span', totals.warn + ' with warnings', 'warn')] : []),
+    el('span', (totals.fail || 0) + ' failed', 'fail'),
+  );
+  for (const [idx, f] of report.fighters.entries()) {
+    const card = button('', () => selectFighter(idx)),
+      face = el('div', '', 'face'),
+      label = el('div');
+    card.className = 'card';
+    label.append(el('strong', nameOf(f)), el('span', f.status, 'flag ' + f.status));
+    face.textContent = String(idx + 1).padStart(2, '0');
+    card.append(face, label);
+    $('#roster').append(card);
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      observer.disconnect();
+      const data = book(f);
+      if (!data) return;
+      const canvas = el('canvas');
+      const k = data.entries.has('9000,1') ? '9000,1' : firstPose(f);
+      data
+        .paint(canvas, k, '')
+        .then(() => face.replaceChildren(canvas))
+        .catch(() => {});
+    });
+    observers.push(observer);
+    observer.observe(card);
+  }
+  selectFighter(0);
 }
 function option(label, key) {
   return new Option(label, key);
@@ -151,6 +177,7 @@ function selectFighter(idx) {
     meta = active.sprites;
   compare = !!active.before;
   artwork = null;
+  $('#comparison .board').replaceChildren();
   $('#art').value = '';
   $('#artInfo').textContent = '';
   $('#previous').hidden = !active.before;
@@ -464,7 +491,7 @@ $('#art').onchange = (e) => comparePng(e.target.files[0]);
 $('#drop').ondragover = (e) => e.preventDefault();
 $('#drop').ondrop = (e) => {
   e.preventDefault();
-  comparePng(e.dataTransfer.files[0]);
+  if (e.dataTransfer.files[0]?.type === 'image/png') comparePng(e.dataTransfer.files[0]);
 };
 $('#brief').onclick = async () => {
   const text =
@@ -503,4 +530,5 @@ $('#brief').onclick = async () => {
   }
 };
 window.addEventListener('resize', scale);
-selectFighter(0);
+showReport(JSON.parse($('#payload').textContent));
+$('#payload').remove();

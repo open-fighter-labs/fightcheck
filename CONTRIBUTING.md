@@ -6,7 +6,7 @@ Run the suite with Python 3.10 or newer.
 
     python3 -m unittest discover -s tests -v
 
-For changes to the visual decoder, run the synthetic pixel tests with Node.js 18 or newer.
+With Node.js 18 or newer installed, the Python suite also compares browser-worker results to CLI reports using synthetic folders. Keep the two scanners in sync. For changes to the visual decoder, also run the synthetic pixel tests.
 
     node tests/sprites.cjs
 
