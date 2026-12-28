@@ -1,0 +1,27 @@
+name: Attach verified FightCheck v0.2.0 downloads
+on:
+  push:
+    branches: ['release-assets/v0.2.0']
+permissions:
+  contents: write
+jobs:
+  attach:
+    if: github.repository == 'open-fighter-labs/fightcheck'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Attach the five checked files to the existing draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: open-fighter-labs/fightcheck
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GH_REPO/releases/501619914 --jq '[.draft,.prerelease,.tag_name] | @csv')" = 'true,false,"v0.2.0"'
+          test "$(gh api repos/$GH_REPO/commits/v0.2.0 --jq .sha)" = '22cc5f4a1a8790c638034748cce0b6cd51cc0d78'
+          files=(SHA256SUMS.txt Genpaku-Before-After.mp4 FightCheck.html FightCheck-Artist.pyz fightcheck-0.2.0-py3-none-any.whl)
+          echo 'fe47edeb31d7acfe7e99257ef21ebdc52a1b2f179625991893000d00afcf6e75  SHA256SUMS.txt' | sha256sum -c -
+          sha256sum -c SHA256SUMS.txt
+          gh release upload v0.2.0 "${files[@]}"
