@@ -251,6 +251,7 @@ body:has(#handbook:not([hidden])) #export {
 #handbook figure {
   margin: 12px 0;
 }
+#handbook figure video,
 #handbook figure img {
   display: block;
   width: 100%;

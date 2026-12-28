@@ -22,7 +22,7 @@ The filename identifies the animation requesting the sprite. Kung Fu Man's state
 
 ## 2. Scan a copy of the fighter
 
-From an extracted [FightCheck source ZIP](https://github.com/open-fighter-labs/fightcheck/archive/refs/tags/v0.1.0.zip) with Python 3.10 or newer, point the scanner at the extracted character folder. Replace the paths with your own. Use py in place of python3 on Windows.
+From an extracted [FightCheck source ZIP](https://github.com/open-fighter-labs/fightcheck/archive/refs/tags/v0.2.0.zip) with Python 3.10 or newer, point the scanner at the extracted character folder. Replace the paths with your own. Use py in place of python3 on Windows.
 
     python3 -m fightcheck scan ./before/od_tavi
     python3 -m fightcheck scan ./before/od_tavi --json > before.json

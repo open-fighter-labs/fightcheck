@@ -66,3 +66,12 @@ class TutorialTests(unittest.TestCase):
                 self.assertEqual(row["after"]["missingSpriteWarnings"], 0)
                 self.assertEqual(row["before"]["redArcTicks"], [13, 14])
                 self.assertEqual(row["after"]["redArcTicks"], [13, 14, 15, 16])
+
+    def test_video_is_self_contained_in_release(self):
+        self.assertNotIn("<video ", self.page)
+        self.assertIn("https://open-fighter-labs.github.io/fightcheck/#genpaku", self.page)
+        bundled = render(comparison=b"test movie")
+        self.assertIn('src="data:video/mp4;base64,dGVzdCBtb3ZpZQ=="', bundled)
+        self.assertIn("media-src data:", bundled)
+        self.assertIn('id="payload" type="application/json">null</script>', bundled)
+        self.assertNotIn("@effectVideo@", bundled)

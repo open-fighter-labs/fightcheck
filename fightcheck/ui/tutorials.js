@@ -130,6 +130,7 @@ const showLesson = (() => {
       if (link.hash === (showEffects ? '#genpaku' : '#tavi')) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
+    if (!showEffects) $('#effectLesson video')?.pause();
     if (showEffects) compare(0);
     else {
       strip.replaceChildren();

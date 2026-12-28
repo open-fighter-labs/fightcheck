@@ -9,3 +9,4 @@ dist/
 *.sff
 *.snd
 *.zip
+/public/

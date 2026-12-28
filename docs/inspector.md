@@ -4,7 +4,7 @@ The visual inspector works locally in a modern browser with JavaScript. Use an e
 
 ## Scan in the browser
 
-1. Open the standalone scanner in a modern desktop browser. Use the HTTPS page or a downloaded copy if your browser allows local HTML files and workers. JavaScript and Web Crypto must be available.
+1. Open the [browser scanner](https://open-fighter-labs.github.io/fightcheck/) in a modern desktop browser. Use the HTTPS page or a downloaded copy if your browser allows local HTML files and workers. JavaScript and Web Crypto must be available.
 2. Extract the fighter first. Drop its folder anywhere on the page, or select **Choose folder**. Include the DEF, SFF, AIR and all referenced files. To scan a roster, select its parent folder or drop multiple fighter folders together.
 3. **Choose files** accepts a single SFF to view sprites or a flat set of files from one fighter. This option loses subfolder paths. Use the folder picker for nested palettes, sounds or states. A missing path in a partial selection can make a complete fighter look incomplete.
 4. Review the results below. A new successful scan replaces the last one. **Cancel scan** stops a scan in progress. **Clear review** releases the current results from the page. Drag a PNG onto the artwork comparison area after loading a fighter.
@@ -14,6 +14,8 @@ The browser reads and hashes files locally, including unrelated files inside the
 The browser accepts up to 100 fighters, 10,000 files, 256 MiB per file and 1 GiB total. The combined sprite limit below still applies. Use smaller batches if memory is limited. Browser scans are static. Optional signature checks and trusted engine matches remain CLI features.
 
 ### Build a clean page
+
+The released [FightCheck.html](https://github.com/open-fighter-labs/fightcheck/releases/download/v0.2.0/FightCheck.html) includes the silent comparison offline. The following command produces a smaller page with a link to the video.
 
     python3 -m fightcheck browser -o index.html
 

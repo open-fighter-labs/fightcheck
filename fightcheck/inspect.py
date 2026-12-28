@@ -104,7 +104,7 @@ def inspect(path, before=None, *, include_art=False):
                 fighters=fighters)
 
 
-def render(data=None):
+def render(data=None, *, comparison=None):
     """Bundle the standalone browser scanner, optionally with an initial review."""
     ui = files("fightcheck").joinpath("ui")
 
@@ -122,6 +122,20 @@ def render(data=None):
     template = text("index.html").replace("@styles@", css).replace("@decoder@", text("sprites.js"))
     template = template.replace("@guide@", text("guide.html")).replace("@navigation@", text("guide.js"))
     template = template.replace("@tutorials@", text("tutorials.html"))
+    if comparison is not None:
+        video = (
+            '<figure><video controls playsinline preload="metadata" width="1360" height="860" '
+            'aria-label="Genpaku before and after in IKEMEN GO" '
+            'src="data:video/mp4;base64,' + _encode(comparison) + '"></video>'
+            '<figcaption>Silent · 23 seconds · Air blast, ground blast and dragon flame. '
+            'Watch the red arc on the right during ticks 15 and 16.</figcaption></figure>'
+        )
+    else:
+        video = (
+            '<p><a href="https://open-fighter-labs.github.io/fightcheck/#genpaku" '
+            'target="_blank" rel="noopener noreferrer">Watch the 23-second comparison online ↗</a></p>'
+        )
+    template = template.replace("@effectVideo@", video)
     template = template.replace("@throwImage@", _encode(ui.joinpath("tavi-throw.jpg").read_bytes()))
     template = template.replace("@evidence@", text("tutorials.json")).replace("@lessons@", text("tutorials.js"))
     template = template.replace("@app@", text("app.js")).replace("@version@", __version__)

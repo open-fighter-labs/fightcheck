@@ -2,9 +2,9 @@
 
 Find which MUGEN or IKEMEN GO fighters need attention before adding them to a roster. Check a single extracted folder or a whole roster locally. The scanner reads files without changing them or sending them anywhere. No account, certificate, engine or Character Engine installation is needed.
 
-**[Previous release · v0.1.0 Community Preview](https://github.com/open-fighter-labs/fightcheck/releases/tag/v0.1.0)** · [Tavi tutorial](docs/tutorials/tavi.md) · [Report a compatibility issue](https://github.com/open-fighter-labs/fightcheck/issues/new?template=compatibility.md)
+**[Scan a fighter in your browser](https://open-fighter-labs.github.io/fightcheck/)** · [Download v0.2.0](https://github.com/open-fighter-labs/fightcheck/releases/tag/v0.2.0) · [Community tutorials](https://open-fighter-labs.github.io/fightcheck/#tutorials) · [Report a compatibility issue](https://github.com/open-fighter-labs/fightcheck/issues/new?template=compatibility.md)
 
-## Visual inspector · v0.2.0 in review
+## Visual inspector · v0.2.0
 
 [Open the artist and AI guide](docs/inspector.md). Select a fighter, inspect a pose, switch palettes and compare your own PNG. Jump from a missing sprite to the exact AIR line. Export the findings for a teammate or an AI assistant. No uploads or model access are required.
 
@@ -55,7 +55,7 @@ Exit codes are 0 for a successful check, 1 for failures or inconclusive requeste
 Open **Community tutorials** in the scanner, or append `#tavi` or `#genpaku` to the scanner URL. You can save both comparisons as JSON. No fighter packages are included in the blank scanner.
 
 - [Tavi Rook · The invisible throw](docs/tutorials/tavi.md) shows the recorded IKEMEN GO lift before and after adding the missing reaction sprites.
-- [Ogata Genpaku · One sprite, three gaps](docs/tutorials/genpaku.md) shows how a two-tick hold changes three effects in IKEMEN GO. Load the matching archive to see the effect sprites.
+- [Ogata Genpaku · One sprite, three gaps](docs/tutorials/genpaku.md) shows how a two-tick hold changes three effects in IKEMEN GO. [Watch the three effects side by side](https://open-fighter-labs.github.io/fightcheck/#genpaku).
 
 [![Kung Fu Man throws Tavi in IKEMEN GO. She disappears in the original and stays visible after the repair.](docs/tutorials/tavi-throw.jpg)](docs/tutorials/tavi.md)
 

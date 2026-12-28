@@ -1,5 +1,7 @@
 # Genpaku · One sprite, three gaps
 
+[Watch all three effects in the browser](https://open-fighter-labs.github.io/fightcheck/#genpaku) · [Download the silent MP4](https://github.com/open-fighter-labs/fightcheck/releases/download/v0.2.0/Genpaku-Before-After.mp4)
+
 Three effects in KGenjuro’s Ogata Genpaku request the same final sprite. This walkthrough uses the fighter files from [donswelt/Genpaku-Mugen at f3b91fb](https://github.com/donswelt/Genpaku-Mugen/tree/f3b91fb92323a79749847d8d1f3fb26897c68b6c). The exercise changes a local copy only. The author’s intended ending is unknown.
 
 ## Find the common frame
