@@ -1,0 +1,46 @@
+# FightCheck
+
+Find which MUGEN or IKEMEN GO fighters need attention before adding them to a roster. Check a single extracted folder or a whole roster locally. The scanner reads files without changing them or sending them anywhere. No account, certificate, engine or Character Engine installation is needed.
+
+## Try it
+
+Use Python 3.10 or newer from this repository. On Windows, replace `python3` with `py`.
+
+    python3 -m fightcheck scan /path/to/chars
+    python3 -m fightcheck scan /path/to/chars/kfm
+    python3 -m fightcheck scan /path/to/chars --html > review.html
+    python3 -m fightcheck scan /path/to/chars --json > review.json
+
+Keep redirected output outside the input. For a permanent command, install with
+`python3 -m pip install .` in a virtual environment, then run `fightcheck scan ./chars`.
+
+| Result | What to do |
+| --- | --- |
+| PASS | Static checks found no problems in the supported checks. Try the fighter in your engine. |
+| WARN | Review the messages, especially reaction sprites that opponents may use during a throw. |
+| FAIL | Look at the specific file or reference first. Shared resources and nonstandard layouts may require manual review. |
+
+Exit codes are 0 for a successful check, 1 for failures or inconclusive requested rounds, and 2 for CLI usage errors. Add --strict to fail on warnings, including runtime warnings from the opponent.
+
+## Scope
+
+Each immediate subfolder is one candidate. Use a matching folder/folder.def or one unambiguous DEF with a Files section. Keep unrelated folders out of the roster. No archive extraction. Symlinks, special files and parent directory references are refused. Snapshot folders before scanning and do not modify them mid-scan.
+
+- Checks required DEF entries, common file references, filename case, localcoord syntax, empty files and SHA-256 file identities. The engine may supply common1.cns.
+- Reads SFF v2 directory keys, checks for 63 standard get-hit sprites, an 11-key KFM throw subset, both portraits and missing AIR references. SFF v1 coverage is reported as unknown. Pixel data and axis placement need visual review.
+- Checks action 0, duplicate actions and two MUGEN 1.1 portability patterns seen in The Open Door. These are review hints. Full CNS/CMD parsing, custom engine extensions, balance and safety are outside scope.
+- Limits text inputs to 32 MiB per file and SFF directories to 500,000 entries. Use isolation for untrusted downloads. Never execute untrusted games or fighters.
+
+## Optional live round
+
+For trusted, stock-style Linux installations with Ikemen_GO_Linux, chars/kfm, stage0, a working display and OpenGL, run
+
+    python3 -m fightcheck scan ./chars --trusted-game /path/to/game --json > match.json
+
+The program executes one match per eligible challenger in a temporary copy. A copy prevents accidental changes to originals. It provides no security sandbox. Use a disposable environment. A simple challenger folder name with a matching DEF is required. The probe uses P1 versus Kung Fu Man, AI 8 on both sides, 99 seconds and a 180-second wall timeout. It expects the tested Linux build's result.txt format. Other builds may report inconclusive. For headless Linux try SDL_VIDEODRIVER=offscreen with a compatible build or xvfb-run -a before the command.
+
+A completed round can contain warnings. Results include both players, final HP, result, engine and configuration hashes, command arguments, and up to 100 distinct warning messages. A loss is a valid completed test. Review logs for private information before sharing.
+
+See the [six-fighter example](examples/open-door.md), [optional signature verification](docs/verification.md), [community topics](docs/community.md) and [contribution guide](CONTRIBUTING.md).
+
+MIT licensed. No fighters, engine binaries or third-party artwork are distributed here. Independent project with no vendor endorsement.
