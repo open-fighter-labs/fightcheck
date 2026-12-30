@@ -311,6 +311,13 @@ async function scan(entries, rules, progress) {
       errors: [],
       warnings: [],
       runtime: { status: 'untested' },
+      validation: {
+        firstOpponent: 'Kung Fu Man',
+        aiLevel: 8,
+        controlledThrow: 'untested',
+        smoke: 'untested',
+        benchmark: 'untested',
+      },
       visual: { palettes: {} },
     };
     const hashes = [];

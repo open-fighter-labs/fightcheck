@@ -61,6 +61,25 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(row["sprites"]["throw"], 11)
         self.assertEqual(before, inventory(self.f))
 
+    def test_kfm_first_is_opt_in_and_never_claims_a_benchmark(self):
+        self.assertEqual(check(self.f)["validation"]["smoke"], "untested")
+        result = dict(status="completed", players=["demo", "Kung Fu Man"],
+                      winner="Kung Fu Man", life=[0, 50], finish="KO")
+        with patch("fightcheck.__main__.play", return_value=result), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(main(["scan", str(self.f), "--trusted-game", str(self.root), "--json"]), 0)
+        item = json.loads(out.getvalue())["fighters"][0]
+        self.assertEqual(item["validation"], dict(firstOpponent="Kung Fu Man", aiLevel=8,
+                         smoke="completed", controlledThrow="untested", benchmark="untested"))
+        self.assertIn("ten-round benchmark", page(report([item])))
+
+    def test_missing_kfm_never_substitutes_a_roster_fighter(self):
+        with patch("subprocess.run") as run, contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(main(["scan", str(self.f), "--trusted-game", str(self.root), "--json"]), 1)
+            run.assert_not_called()
+        item = json.loads(out.getvalue())["fighters"][0]
+        self.assertEqual(item["validation"]["smoke"], "inconclusive")
+        self.assertIn("kfm.def", item["runtime"]["reason"])
+
     def test_case_and_missing(self):
         self.manifest.write_text(DEF.replace("demo.cmd", "Demo.cmd") + "sound=gone.snd\n")
         row = check(self.f)
@@ -123,6 +142,8 @@ class ResultTests(unittest.TestCase):
         self.assertEqual(parse_result(log)["winner"], "Kung Fu Man")
         with self.assertRaises(ValueError):
             parse_result(log.replace("Kung Fu Man", "Other"))
+        with self.assertRaises(ValueError):
+            parse_result(log.replace("demo", "Kung Fu Man"))
 
     def test_incomplete(self):
         with self.assertRaises(ValueError):

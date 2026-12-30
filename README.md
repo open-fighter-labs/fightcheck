@@ -4,6 +4,10 @@ Find which MUGEN or IKEMEN GO fighters need attention before adding them to a ro
 
 **[Scan a fighter in your browser](https://open-fighter-labs.github.io/fightcheck/)** · [Download v0.2.0](https://github.com/open-fighter-labs/fightcheck/releases/tag/v0.2.0) · [Community tutorials](https://open-fighter-labs.github.io/fightcheck/#tutorials) · [Report a compatibility issue](https://github.com/open-fighter-labs/fightcheck/issues/new?template=compatibility.md)
 
+**Testing a new playable fighter?** Use [stock Kung Fu Man first](SKILL.md#first-opponent-for-every-new-fighter). After the static scan, manually check guard, damage, the throw and recovery. Run one CPU round, then the separate [ten-round benchmark](https://github.com/open-fighter-labs/character-engine/tree/main/benchmark) before testing roster matchups. There is no win threshold.
+
+The scan’s `validation` fields describe the first opponent and checks performed in this invocation. Only an opt-in trusted game run can change `smoke` from `untested`. Controlled throws and the series need separate evidence. Existing static badges still describe file checks only.
+
 ## Visual inspector · v0.2.0
 
 [Open the artist and AI guide](docs/inspector.md). Select a fighter, inspect a pose, switch palettes and compare your own PNG. Jump from a missing sprite to the exact AIR line. Export the findings for a teammate or an AI assistant. No uploads or model access are required.

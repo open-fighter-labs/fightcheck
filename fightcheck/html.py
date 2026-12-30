@@ -33,7 +33,7 @@ def page(data, title="Roster review"):
           <ul>{engine}</ul></details></article>""")
     summary = data["summary"]
     finished = sum(f["runtime"]["status"] == "completed" for f in data["fighters"])
-    caption = "Live rounds were not requested or no fighters were eligible."
+    caption = "Test new fighters against stock Kung Fu Man first. No CPU round was run."
     if any(f["runtime"]["status"] != "untested" for f in data["fighters"]):
         caption = (f"{finished} of {len(sections)} fighters completed a level 8 round "
                    "against Kung Fu Man. HP lists challenger first.")
@@ -54,7 +54,7 @@ summary{{cursor:pointer}}code{{font-size:13px}}aside{{padding:18px 0 26px;color:
 <h1>{escape(title)}</h1>
 <strong>{summary.get('pass', 0)} passed · {summary.get('warn', 0)} with warnings ·
 {summary.get('fail', 0)} failed</strong>
-<aside>Badges cover static checks. {caption} Certification is optional.</aside>
+<aside>Badges cover static checks. {caption} Test the throw and ten-round benchmark separately. Certification is optional.</aside>
 <main>{''.join(sections)}</main>
 <aside>Missing reactions can affect throws even when a fight ends normally.
 Check engine messages separately. MUGEN gameplay and sprite alignment require manual review.</aside></html>"""

@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from . import KFM
 from .files import fingerprint, inventory, sha
 
 STAGE = "stages/stage0.def"
@@ -21,7 +22,8 @@ def parse_result(text):
     names = [v.strip('"') for v in values("Name")]
     life = [int(v) for v in values("Life")]
     wins = values("Win")
-    if len(names) != 2 or len(life) != 2 or names[1] != "Kung Fu Man":
+    if (len(names) != 2 or len(life) != 2 or names[1] != KFM
+            or names[0].casefold() == KFM.casefold()):
         raise ValueError("Unrecognized player data or opponent")
     if wins in (["true", "false"], ["false", "true"]):
         winner = wins.index("true")
@@ -46,6 +48,8 @@ def play(folder, game, expected_build, timeout=180):
         raise ValueError("Use a simple challenger folder name other than kfm")
     if not (folder / (name + ".def")).is_file():
         raise ValueError("Runtime requires folder/folder.def with matching case")
+    if not (game / "chars/kfm/kfm.def").is_file():
+        raise ValueError("Missing stock Kung Fu Man at chars/kfm/kfm.def")
     with tempfile.TemporaryDirectory(prefix="fightcheck-") as tmp:
         dest = Path(tmp)
         for sub in ("data", "external", "font", "stages", "sound", "video", "lib", "chars/kfm"):

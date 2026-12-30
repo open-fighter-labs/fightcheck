@@ -3,6 +3,7 @@
 import re
 from pathlib import PurePosixPath
 
+from . import KFM
 from .files import fingerprint, inventory
 from .sff import read_directory
 
@@ -52,6 +53,9 @@ def keys(pairs):
 
 def check(folder, *, visual=None):
     info = dict(folder=folder.name, errors=[], warnings=[], runtime={"status": "untested"})
+    # A static scan never counts as a played round or controlled throw.
+    info["validation"] = dict(firstOpponent=KFM, aiLevel=8, controlledThrow="untested",
+                              smoke="untested", benchmark="untested")
     errors, warnings = info["errors"], info["warnings"]
     try:
         files = inventory(folder)
