@@ -32,6 +32,8 @@ def display(data):
         for problem in item["errors"] + item["warnings"]:
             show(f"      {problem}")
         run = item["runtime"]
+        show("      First opponent: stock Kung Fu Man · CPU 8 vs 8 · single round:", run["status"])
+        show("      Controlled throw and ten-round benchmark require separate tests.")
         if run["status"] != "untested":
             show("      IKEMEN GO:", run["status"], run.get("finish", ""),
                   run.get("winner") or "", run.get("reason", ""))
@@ -51,7 +53,7 @@ def main(argv=None):
     output.add_argument("--json", action="store_true", help="write JSON to stdout")
     scan.add_argument("--strict", action="store_true", help="fail on warnings too")
     scan.add_argument("--trusted-game", type=Path, metavar="DIR",
-                      help="execute trusted IKEMEN GO Linux and fighters in temporary copies")
+                      help="run one level-8 round against stock Kung Fu Man in a trusted Linux game copy")
     browser = subs.add_parser("browser", help="build a standalone HTML scanner without fighter data")
     browser.add_argument("-o", "--output", type=Path, required=True, help="new HTML file to create")
     view = subs.add_parser("inspect", help="open the visual inspector or export a structured review")
@@ -91,6 +93,7 @@ def main(argv=None):
                 if run["status"] == "completed" and run["players"][0] != item["name"]:
                     run.update(status="inconclusive", reason="Challenger name differs from DEF")
                 item["runtime"] = run
+                item["validation"]["smoke"] = run["status"]
                 failed |= run["status"] != "completed" or (args.strict and bool(run.get("warnings")))
         data = report(fighters)
         if args.html:
